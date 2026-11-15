@@ -1,2077 +1,694 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore 62 skills e 5 servidores MCP para agentes de IA. Encontre instruções por categoria, entenda o que cada ferramenta faz e copie o comando de instalação.">
-<meta name="theme-color" content="#030504">
-<title>Dicionary Skills | O próximo passo do seu agente</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script id="iconify-library" src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" defer></script>
-<script>
-// O Iconify 2.1.0 tenta inicializar caches persistentes ao carregar.
-// Bloqueia somente esse acesso durante a inicialização, sem ler ou apagar
-// dados existentes, e restaura os descritores originais após desativar o cache.
-(() => {
-  const library = document.getElementById('iconify-library');
-  const descriptors = ['localStorage','sessionStorage'].map(key => [key,Object.getOwnPropertyDescriptor(window,key)]);
-  const restore = () => {
-    const component = customElements.get('iconify-icon');
-    component?.disableCache?.('all');
-    descriptors.forEach(([key,descriptor]) => {
-      if (descriptor) Object.defineProperty(window,key,descriptor);
-      else delete window[key];
-    });
-  };
-  descriptors.forEach(([key]) => Object.defineProperty(window,key,{configurable:true,get:() => undefined}));
-  library.addEventListener('load',restore,{once:true});
-  library.addEventListener('error',restore,{once:true});
-})();
-</script>
-<style>
-:root{--bg:#030504;--panel:#0a120e;--panel-2:#0e1812;--green:#3dff8a;--green-soft:#8dffbb;--green-deep:#0f6b3a;--text:#e8f7ee;--muted:#7f9a8a;--ink:#02110a;--line:rgba(61,255,138,.16);--line-strong:rgba(61,255,138,.45);--sans:'Space Grotesk',sans-serif;--mono:'JetBrains Mono',monospace;--header-h:88px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 26px)}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--sans);overflow-x:clip}body.modal-open{overflow:hidden}::selection{background:var(--green);color:var(--ink)}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:default}button,a{touch-action:manipulation}button{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,dialog:focus-visible{outline:2px solid var(--green);outline-offset:5px}iconify-icon{display:inline-flex;width:1em;height:1em;flex-shrink:0;vertical-align:-.15em;font-size:20px}p,h1,h2,h3,h4{margin:0}p{text-wrap:pretty}button{border:0}code,kbd,.mono{font-family:var(--mono)}.wrap{width:min(1200px,calc(100% - 96px));margin-inline:auto}.muted{color:var(--muted)}.green{color:var(--green)}.eyebrow{font:12px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:12px}.eyebrow:before{content:'';width:24px;height:1px;background:var(--green)}.section-top{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:36px}.section-top h2{font-size:clamp(30px,4vw,46px);line-height:1.15;letter-spacing:-.055em;margin-top:16px;font-weight:500}.section-top p{color:var(--muted);max-width:330px;font-size:15px}.section{padding:92px 0;border-top:1px solid var(--line);position:relative}.section-index{font:12px var(--mono);letter-spacing:.05em;color:var(--muted);margin-bottom:10px}.skip-link{position:fixed;left:16px;top:-80px;padding:12px 20px;background:var(--green);color:var(--ink);z-index:100}.skip-link:focus{top:12px}
-/* Atmosfera decorativa; nenhuma imagem ou biblioteca de animação. */
-.ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}.ambient canvas{width:100%;height:100%;opacity:.5}.grid-bg{position:absolute;inset:-56px;background-image:linear-gradient(rgba(61,255,138,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(61,255,138,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 60% 20%,#000,transparent 72%);animation:grid-drift 28s linear infinite}.blob{position:absolute;width:450px;height:450px;border-radius:50%;background:var(--green-deep);filter:blur(140px);opacity:.17}.blob.one{top:-260px;right:4%;animation:float 16s ease-in-out infinite}.blob.two{top:55%;left:-340px;animation:float 20s ease-in-out infinite reverse}.cursor-glow{position:absolute;top:0;left:0;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(61,255,138,.045),transparent 65%);will-change:transform;opacity:0}.site-header{position:fixed;inset:0 0 auto;z-index:20;border-bottom:1px solid transparent;transition:background .3s,border .3s,box-shadow .3s}.site-header.scrolled{background:rgba(3,5,4,.86);backdrop-filter:blur(18px);border-color:var(--line);box-shadow:0 6px 32px #0004}.header-inner{height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:inline-flex;align-items:center;gap:11px;font-weight:600;letter-spacing:-.04em;white-space:nowrap;font-size:19px}.brand-mark{width:35px;height:35px;border-radius:10px;display:grid;place-items:center;background:var(--green);color:var(--ink);font:600 18px var(--mono);box-shadow:0 0 20px #3dff8a15}.nav{display:flex;align-items:center;gap:25px}.nav a{font-size:13px;color:var(--muted);height:44px;display:flex;align-items:center;position:relative;white-space:nowrap;transition:color .2s}.nav a:hover,.nav a[aria-current]{color:var(--green)}.nav a[aria-current]:after{content:'';position:absolute;bottom:0;left:15%;right:15%;height:2px;background:var(--green);box-shadow:0 0 12px var(--green)}.nav .nav-cta{padding:0 19px;border:1px solid var(--line-strong);border-radius:99px;color:var(--green);gap:10px}.nav .nav-cta:after{display:none}.nav-cta iconify-icon{font-size:15px}
-/* A primeira tela apresenta o catálogo, não um produto fictício. */
-.hero{padding:176px 0 78px;position:relative}.hero-topline{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:17px;margin-bottom:54px;font:12px var(--mono);letter-spacing:.07em;color:var(--muted)}.hero-topline span:last-child{display:flex;gap:8px;align-items:center}.hero-grid{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:55px}.badge{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:99px;padding:7px 12px;font:12px var(--mono);color:var(--green-soft);background:#3dff8a06;margin-bottom:23px}.live-dot{height:6px;width:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #3dff8a66;animation:pulse 2s infinite}.hero h1{font-size:clamp(64px,7.7vw,106px);font-weight:500;line-height:.98;letter-spacing:-.075em}.gradient-word{display:block;background:linear-gradient(105deg,#e8f7ee 0%,#8dffbb 25%,#3dff8a 50%,#e8f7ee 75%,#8dffbb 100%);background-size:220% auto;color:transparent;background-clip:text;animation:gradient-flow 7s ease infinite}.hero-description{font-size:17px;line-height:1.8;color:var(--muted);max-width:450px;margin-top:25px}.type-line{font:14px var(--mono);color:var(--green-soft);height:25px;margin:20px 0 28px}.type-line .prompt{color:var(--green);margin-right:12px}.caret{display:inline-block;background:var(--green);height:16px;width:7px;vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:12px 21px;border-radius:99px;font-size:13px;font-weight:600;position:relative;overflow:hidden;border:1px solid var(--line-strong);background:transparent;transition:box-shadow .3s,background .3s,transform .3s}.btn:after{content:'';position:absolute;inset:-80% auto -80% -50%;width:30%;background:linear-gradient(90deg,transparent,#fff4,transparent);transform:rotate(25deg);transition:left .55s}.btn:hover:after{left:140%}.btn:hover{box-shadow:0 0 28px #3dff8a18;transform:translateY(-2px)}.btn-primary{background:var(--green);border-color:var(--green);color:var(--ink)}.btn-secondary{border-color:var(--line);color:var(--text)}.btn iconify-icon{font-size:17px}.hero-stats{display:flex;gap:0;margin-top:44px}.stat{padding:0 26px;border-right:1px solid var(--line)}.stat:first-child{padding-left:0}.stat:last-child{border:0}.stat strong{display:block;font:400 30px var(--mono);letter-spacing:-.06em;color:var(--text)}.stat small{display:block;font-size:12px;color:var(--muted);margin-top:4px}.hero-preview{perspective:1100px;position:relative}.hero-preview:before{content:'';position:absolute;inset:10% -4%;background:radial-gradient(ellipse,#3dff8a13,transparent 68%);filter:blur(30px)}.terminal{position:relative;min-width:0;background:linear-gradient(150deg,#101a13,#060b08 70%);border:1px solid var(--line-strong);border-radius:20px;box-shadow:0 32px 100px #0008,0 0 65px #3dff8a06;overflow:hidden;transform:rotateY(-9deg) rotateX(5deg) rotateZ(2deg);transition:transform .65s cubic-bezier(.2,.7,.2,1)}.terminal:hover{transform:rotate(0)}.terminal-bar{height:50px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;font:12px var(--mono);color:var(--muted)}.terminal-dots{display:flex;gap:6px}.terminal-dots i{height:7px;width:7px;border:1px solid #7f9a8a60;border-radius:50%}.terminal-bar iconify-icon{font-size:15px}.terminal-body{padding:30px 26px 24px;font:12px/1.95 var(--mono);min-height:332px;position:relative}.terminal-comment{color:var(--muted);margin-bottom:17px}.terminal-code{color:var(--text);overflow-wrap:anywhere;min-height:174px;white-space:pre-wrap}.terminal-code .command{color:var(--green)}.terminal-ready{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:17px;margin-top:13px;color:var(--green-soft);font-size:12px}.terminal-ready iconify-icon{font-size:14px}.terminal:after{content:'';pointer-events:none;position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,#0002 3px 4px);opacity:.25}.terminal-beam{pointer-events:none;position:absolute;top:-30%;height:25%;left:0;right:0;background:linear-gradient(transparent,#3dff8a06,transparent);animation:scan 7s linear infinite}.preview-caption{display:flex;justify-content:space-between;margin:24px 7px 0;font:12px/1.6 var(--mono);color:var(--muted)}.preview-caption span:last-child{color:var(--muted)}.hero-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:65px;font:12px var(--mono);color:var(--muted)}.hero-bottom a{display:flex;gap:12px;align-items:center}.hero-bottom iconify-icon{font-size:16px;color:var(--green)}
-.concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.concept-card{padding:32px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(140deg,var(--panel-2),var(--panel));position:relative;overflow:hidden}.concept-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.concept-symbol{width:48px;height:48px;border:1px solid var(--line-strong);background:#3dff8a08;border-radius:14px;display:grid;place-items:center;color:var(--green)}.concept-symbol iconify-icon{font-size:24px}.concept-kind{font:12px var(--mono);color:var(--muted);letter-spacing:.08em}.concept-card h3{font-size:25px;letter-spacing:-.04em;margin-bottom:10px;font-weight:500}.concept-card p{color:var(--muted);font-size:14px}.concept-card ul{padding:0;margin:20px 0 0;list-style:none;font-size:13px;color:#b5c9bd}.concept-card li{margin-top:9px;display:flex;gap:10px;align-items:baseline}.concept-card li iconify-icon{font-size:14px;color:var(--green)}.concept-example{border-top:1px solid var(--line);margin-top:24px;padding-top:17px;font:12px/1.8 var(--mono);color:var(--muted)}.analogy{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:24px;padding:22px;border:1px dashed var(--line);border-radius:14px;font-size:14px;color:var(--muted);text-align:center}.analogy iconify-icon{color:var(--green)}.analogy strong{font-weight:500;color:var(--text)}
-.library{background:linear-gradient(180deg,#0a120e40,transparent 300px)}.library .section-top{margin-bottom:30px}.tab-list{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:28px}.tab{padding:14px 22px;min-height:50px;background:transparent;font-size:14px;color:var(--muted);position:relative;display:flex;align-items:center;gap:10px}.tab[aria-selected=true]{color:var(--green)}.tab[aria-selected=true]:after{content:'';position:absolute;bottom:-1px;height:2px;left:12px;right:12px;background:var(--green);box-shadow:0 0 15px #3dff8a44}.tab-count{font:12px var(--mono);padding:2px 7px;background:var(--panel-2);border:1px solid var(--line);border-radius:6px}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.category-chips{display:flex;gap:7px;flex-wrap:wrap;flex:1 1 100%;margin-bottom:5px}.chip{display:inline-flex;gap:7px;align-items:center;padding:9px 12px;min-height:42px;border:1px solid var(--line);background:var(--panel);border-radius:99px;font-size:12px;color:#a0b9ab;transition:all .2s;white-space:nowrap}.chip iconify-icon{font-size:15px}.chip-count{font:12px var(--mono);color:var(--muted)}.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--ink)}.chip[aria-pressed=true] .chip-count{color:#14482a}.chip:hover{border-color:var(--line-strong)}.search-box{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:0 14px;flex:1;min-width:150px;color:var(--muted);transition:border .2s}.search-box:focus-within{border-color:var(--green)}.search-box input{border:0;outline:none!important;background:transparent;color:var(--text);height:48px;min-width:0;width:100%;font-size:13px}.search-box input::placeholder{color:var(--muted)}.search-box kbd{font-size:12px;border:1px solid var(--line);border-radius:4px;padding:0 6px;line-height:23px}.select-wrap{position:relative;min-width:220px}.select-wrap select{appearance:none;width:100%;padding:0 42px 0 16px;height:50px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);font-size:13px;cursor:pointer}.select-wrap iconify-icon{position:absolute;right:15px;top:16px;font-size:16px;pointer-events:none;color:var(--green)}.results-meta{display:flex;justify-content:space-between;gap:12px;margin:20px 0;font:12px/1.6 var(--mono);color:var(--muted)}.results-meta .green{display:flex;align-items:center;gap:7px}.results-meta iconify-icon{font-size:14px}.harness-strip{border-block:1px solid var(--line);overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8% 92%,transparent);margin-bottom:36px}.harness-track{display:flex;width:max-content;animation:marquee 34s linear infinite}.harness-track>div{display:flex;align-items:center;gap:42px;padding:17px 21px;flex-shrink:0}.harness-track span{font:13px var(--mono);color:#9fb5a8;white-space:nowrap}.harness-track span:before{content:'+';color:var(--green-deep);margin-right:40px}.harness-strip:hover .harness-track,.harness-strip:focus-within .harness-track{animation-play-state:paused}.catalog-group{margin-top:34px}.group-title{display:flex;align-items:center;gap:10px;margin-bottom:18px}.group-title iconify-icon{color:var(--green);font-size:18px}.group-title h3{font-size:16px;font-weight:500;letter-spacing:-.015em}.group-title .count{font:12px var(--mono);color:var(--muted);margin-left:3px}.group-title:after{content:'';height:1px;flex:1;margin-left:10px;background:linear-gradient(90deg,var(--line),transparent)}.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.catalog-card{text-align:left;display:flex;flex-direction:column;width:100%;min-height:218px;padding:22px;background:linear-gradient(125deg,#101a13,var(--panel));border:1px solid var(--line);border-radius:20px;position:relative;isolation:isolate;transform-style:preserve-3d;transition:border-color .25s,transform .2s,box-shadow .25s;overflow:hidden}.catalog-card:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),#3dff8a12,transparent 65%);opacity:0;transition:opacity .3s;z-index:-1}.catalog-card:hover{border-color:var(--line-strong);box-shadow:0 10px 35px #0004}.catalog-card:hover:before{opacity:1}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.category-pill{display:inline-flex;align-items:center;gap:6px;font:12px/1.5 var(--mono);padding:5px 8px;border:1px solid var(--line);color:var(--green-soft);border-radius:99px}.category-pill iconify-icon{font-size:12px}.card-arrow{font-size:19px;color:var(--muted);transition:transform .3s,color .3s}.catalog-card:hover .card-arrow{transform:rotate(45deg);color:var(--green)}.catalog-card .card-title{font-size:18px;line-height:1.3;font-weight:500;letter-spacing:-.035em;margin-bottom:9px;overflow-wrap:anywhere}.catalog-card .card-tagline{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:19px}.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}.tag{font:12px/1.6 var(--mono);color:#9fb5a8;background:#7f9a8a09;border:1px solid #7f9a8a19;border-radius:5px;padding:2px 7px}.empty-state{text-align:center;padding:65px 20px;border:1px dashed var(--line);border-radius:20px}.empty-state>iconify-icon{font-size:32px;color:var(--green);margin-bottom:16px}.empty-state h3{font-size:21px;margin-bottom:8px}.empty-state p{font-size:14px;color:var(--muted);margin-bottom:24px}.mcp-intro{display:flex;align-items:flex-start;gap:12px;margin-bottom:24px;padding:17px 20px;border:1px solid var(--line);border-radius:12px;font-size:13px;color:var(--muted)}.mcp-intro iconify-icon{color:var(--green);margin-top:2px}.mcp-intro strong{font-weight:500;color:var(--text)}[hidden]{display:none!important}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.step{padding-top:25px;border-top:1px solid var(--line);position:relative}.step-num{font:500 70px/1 var(--mono);letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px var(--green-deep);margin-bottom:23px}.step h3{font-size:20px;font-weight:500;letter-spacing:-.03em;margin-bottom:10px}.step p{font-size:14px;color:var(--muted)}.step code{font-size:12px;color:var(--green-soft)}.step-icon{position:absolute;top:34px;right:4px;color:var(--green-deep)}.requirements-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.requirement{grid-column:span 2;padding:25px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}.requirement.optional{grid-column:span 3}.requirement.featured{background:linear-gradient(145deg,#143422,var(--panel));border-color:var(--line-strong)}.requirement-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px}.requirement-top iconify-icon{font-size:22px;color:var(--green)}.requirement-top span{font:12px var(--mono);letter-spacing:.08em;color:var(--muted)}.requirement h3{font-size:20px;letter-spacing:-.04em;font-weight:500;margin-bottom:8px}.requirement p{font-size:13px;color:var(--muted)}.requirement a{color:var(--green-soft);text-decoration:underline;text-underline-offset:3px}.requirement code{font-size:12px;color:var(--green-soft);overflow-wrap:anywhere}.check-terminal{margin-top:24px;border:1px solid var(--line);background:#060c08;border-radius:16px;overflow:hidden}.check-header{padding:15px 22px;border-bottom:1px solid var(--line);font:12px var(--mono);display:flex;align-items:center;gap:9px}.check-header iconify-icon{color:var(--green);font-size:16px}.check-body{padding:24px;display:flex;justify-content:space-between;gap:28px;align-items:center}.check-commands{display:flex;gap:35px}.check-commands code{font-size:13px;color:var(--text)}.check-commands code:before{content:'$ ';color:var(--green)}.check-body p{color:var(--muted);font-size:12px;max-width:375px}.footer{border-top:1px solid var(--line);padding:32px 0}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}.footer .brand{font-size:15px}.footer .brand-mark{width:28px;height:28px;font-size:14px;border-radius:8px}.footer p{font-size:12px;color:var(--muted)}.footer code{font-size:12px;color:var(--green-soft)}.footer-right{display:flex;align-items:center;gap:18px}.back-top{display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;width:40px;height:40px;color:var(--green)}
-/* O dialog nativo gerencia o foco e bloqueia o conteúdo de fundo. */
-.detail-dialog{width:min(660px,calc(100% - 32px));max-height:calc(100dvh - 48px);padding:0;border:1px solid var(--line-strong);border-radius:24px;background:var(--panel);color:var(--text);box-shadow:0 25px 100px #000b;overflow:auto;overscroll-behavior:contain}.detail-dialog::backdrop{background:#000a;backdrop-filter:blur(8px)}.detail-dialog[open]{animation:modal-in .22s ease-out}.modal-top{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:20px 28px;background:#0a120eef;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:2}.modal-close{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel-2);transition:transform .3s,color .3s}.modal-close:hover{transform:rotate(90deg);color:var(--green)}.modal-content{padding:26px 28px 30px}.modal-content h2{font-size:clamp(26px,5vw,34px);line-height:1.15;letter-spacing:-.05em;overflow-wrap:anywhere}.modal-tagline{color:var(--muted);font-size:15px;margin:12px 0 22px}.modal-section{margin-top:25px}.modal-section h3{font:12px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--green-soft);margin-bottom:13px}.modal-section>p{font-size:14px;color:#afc5b8}.highlights{list-style:none;padding:0;margin:0;display:grid;gap:10px}.highlights li{display:flex;gap:10px;font-size:14px;color:#afc5b8}.highlights iconify-icon{font-size:15px;color:var(--green);margin-top:5px}.command-label{font:12px var(--mono);color:var(--muted);margin:14px 0 7px}.command-block{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:16px;display:flex;align-items:flex-start;gap:12px}.command-block code{font-size:12px;line-height:1.8;color:var(--green-soft);overflow-wrap:anywhere;white-space:pre-wrap;min-width:0;flex:1}.copy-btn{display:flex;align-items:center;gap:6px;flex-shrink:0;min-height:36px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;font:12px var(--mono);background:var(--panel-2);color:var(--text)}.copy-btn iconify-icon{font-size:13px}.copy-btn:hover{border-color:var(--green)}.modal-note{font-size:12px!important;color:var(--muted)!important;margin-top:16px;padding:13px 15px;border:1px solid var(--line);border-radius:10px}.source-link{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:var(--green-soft);margin-top:28px;min-height:40px}.source-link iconify-icon{font-size:15px}.modal-install-count{font:12px var(--mono);color:var(--green);margin-bottom:14px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.motion-toggle{display:inline-flex;align-items:center;gap:7px;padding:8px 10px;min-height:36px;background:transparent;border:1px solid var(--line);border-radius:99px;color:var(--muted);font:12px var(--mono)}.motion-toggle iconify-icon{font-size:13px}.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.reveal.visible{opacity:1;transform:none}.catalog-card.reveal{transition-delay:var(--delay,0ms)}
-@keyframes grid-drift{to{transform:translate(56px,56px)}}@keyframes float{50%{transform:translate(60px,65px)}}@keyframes pulse{50%{box-shadow:0 0 0 5px #3dff8a12}}@keyframes gradient-flow{50%{background-position:100% center}}@keyframes blink{50%{opacity:0}}@keyframes scan{to{top:120%}}@keyframes marquee{to{transform:translateX(-50%)}}@keyframes modal-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@media(min-width:1500px){.hero{padding-top:195px;padding-bottom:100px}.hero-grid{gap:80px}}
-@media(max-width:1050px){.wrap{width:calc(100% - 64px)}.nav{gap:16px}.nav a{font-size:12px}.brand{font-size:17px}.hero-grid{gap:30px}.hero h1{font-size:80px}.hero-description{font-size:15px}.hero-actions .btn{padding:12px 16px;font-size:12px}.terminal-body{padding:25px 20px;font-size:12px}.card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.category-chips{gap:6px}.chip{padding:8px 10px}.check-commands{gap:20px}.check-body p{max-width:270px}}
-@media(max-width:760px){:root{--header-h:120px}.wrap{width:calc(100% - 32px)}.header-inner{height:auto;min-height:120px;display:block;padding-top:14px}.brand{font-size:18px}.nav{margin-top:10px;overflow-x:auto;gap:22px;scrollbar-width:none;padding-bottom:9px}.nav::-webkit-scrollbar{display:none}.nav a{font-size:12px;flex-shrink:0;height:39px}.nav .nav-cta{min-height:36px;padding:0 14px}.site-header{background:#030504e8;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.hero{padding:153px 0 40px}.hero-topline{font-size:12px;margin-bottom:32px;padding-bottom:13px}.hero-topline span:last-child{display:none}.hero-grid{grid-template-columns:1fr;gap:43px}.hero h1{font-size:clamp(68px,15.5vw,105px);max-width:600px}.badge{font-size:12px;margin-bottom:20px}.hero-description{font-size:16px;max-width:490px;margin-top:21px}.type-line{font-size:13px;margin:18px 0 24px}.hero-stats{margin-top:31px}.stat{padding-inline:22px}.stat strong{font-size:26px}.hero-preview{max-width:550px;width:100%;margin-inline:auto;padding:5px 6px}.terminal{transform:rotateY(-3deg) rotateX(2deg) rotateZ(1deg)}.terminal-body{min-height:290px;padding:24px;font-size:12px}.terminal-code{min-height:145px}.preview-caption{font-size:12px;margin-top:20px}.hero-bottom{margin-top:32px;font-size:12px}.hero-bottom>span{display:none}.section{padding:58px 0}.section-top{display:block;margin-bottom:27px}.section-top h2{font-size:34px;margin-top:13px}.section-top p{margin-top:16px;max-width:400px}.concept-grid{grid-template-columns:1fr;gap:14px}.concept-card{padding:25px}.analogy{padding:20px 16px;align-items:flex-start;text-align:left;font-size:13px}.analogy iconify-icon{margin-top:4px}.category-chips{flex-wrap:nowrap;overflow-x:auto;padding:4px 2px 10px;margin-bottom:0;scrollbar-width:thin;scrollbar-color:var(--green-deep) transparent}.chip{flex-shrink:0;font-size:12px;min-height:42px}.toolbar{gap:10px}.select-wrap{min-width:0;flex:1 1 100%;order:3}.search-box{flex:1 1 100%}.results-meta{font-size:12px;align-items:center}.results-meta .green{font-size:12px}.card-grid{gap:12px}.catalog-card{padding:20px;min-height:224px}.catalog-card .card-title{font-size:17px}.catalog-card .card-tagline{font-size:13px}.card-head{margin-bottom:18px}.category-pill{font-size:12px}.steps{grid-template-columns:1fr;gap:28px}.step{padding-left:95px;min-height:105px;padding-top:22px}.step-num{position:absolute;left:0;top:23px;font-size:58px}.step-icon{display:none}.step h3{font-size:19px}.requirement{grid-column:span 6}.requirement.optional{grid-column:span 6}.check-body{display:block;padding:22px}.check-commands{flex-wrap:wrap;gap:20px}.check-body p{margin-top:20px;max-width:100%}.footer-inner{align-items:flex-start;flex-wrap:wrap}.footer-right{width:100%;justify-content:space-between}.footer p{font-size:12px}.footer{padding:25px 0}.detail-dialog{max-height:calc(100dvh - 32px);border-radius:20px}.modal-top{padding:15px 20px}.modal-content{padding:23px 20px}.command-block{flex-wrap:wrap}.copy-btn{margin-left:auto}.harness-track>div{gap:25px;padding-inline:13px}.harness-track span{font-size:12px}.harness-track span:before{margin-right:25px}.harness-strip{margin-bottom:27px}}
-@media(max-width:480px){.card-grid{grid-template-columns:1fr}.catalog-card{min-height:205px}.hero-actions{gap:10px}.hero-actions .btn{font-size:12px;padding-inline:16px}.hero-stats{justify-content:flex-start}.stat{padding-inline:20px}.stat small{font-size:12px}.results-meta .green{display:none}.motion-toggle{font-size:12px}.hero-bottom{gap:12px}.preview-caption{font-size:12px}.concept-kind{font-size:12px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.ambient{display:none}.reveal{opacity:1;transform:none}.terminal,.catalog-card{transform:none!important}.harness-track{animation:none;max-width:100%;width:auto}.harness-track>div{flex-wrap:wrap;justify-content:center;gap:12px;width:100%;padding:15px}.harness-track>div[aria-hidden]{display:none}.harness-track span:before{margin-right:12px}.harness-strip{mask-image:none}.caret{display:none}}
-html.motion-paused *,html.motion-paused *:before,html.motion-paused *:after{animation-play-state:paused!important}html.motion-paused{scroll-behavior:auto}html.motion-paused .ambient{display:none}html.motion-paused .reveal{opacity:1;transform:none}html.motion-paused .terminal,html.motion-paused .catalog-card{transform:none!important}
-.catalog-notice{font-size:12px;color:var(--muted);margin:-4px 0 22px;line-height:1.8}.card-status{display:flex;align-items:center;gap:6px;margin-top:13px;font:12px var(--mono);color:var(--green-soft)}.card-status iconify-icon{font-size:13px}
-</style>
-<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
-</head>
-<body>
-<a href="#biblioteca" class="skip-link">Pular para a biblioteca</a>
-<div class="ambient" aria-hidden="true"><div class="grid-bg"></div><div class="blob one"></div><div class="blob two"></div><canvas id="particles"></canvas><div class="cursor-glow" id="cursor-glow"></div></div>
-<header class="site-header" id="header"><div class="wrap header-inner"><a class="brand" href="#inicio" aria-label="Dicionary Skills, início"><span class="brand-mark" aria-hidden="true">{ }</span>Dicionary Skills</a><nav class="nav" aria-label="Navegação principal"><a href="#inicio" data-section="inicio" aria-current="location">Início</a><a href="#conceitos" data-section="conceitos">Conceitos</a><a href="#biblioteca" data-section="biblioteca">Biblioteca</a><a href="#como-usar" data-section="como-usar">Como usar</a><a href="#requisitos" data-section="requisitos">Requisitos</a><a class="nav-cta" href="#biblioteca">Explorar <iconify-icon icon="lucide:arrow-up-right" aria-hidden="true"></iconify-icon></a></nav></div></header>
-<main>
-<section class="hero" id="inicio" aria-labelledby="hero-title"><div class="wrap"><div class="hero-topline"><span>UM DICIONÁRIO PARA SEU PRÓXIMO PROJETO</span><span><iconify-icon icon="lucide:terminal" aria-hidden="true"></iconify-icon> MENOS PROCURA. MAIS CONTEXTO.</span></div><div class="hero-grid"><div><div class="badge"><span class="live-dot" aria-hidden="true"></span>62 skills no catálogo</div><h1 id="hero-title">Dicionary <span class="gradient-word">Skills</span></h1><p class="hero-description">A skill certa para o que você quer criar.<br>Explore instruções e conexões que ampliam o que seu agente de IA pode fazer.</p><div class="type-line" aria-hidden="true"><span class="prompt">&gt;</span>para <span id="typed-word">pesquisa</span><span class="caret"></span></div><span class="sr-only">Skills para pesquisa, design, código e automação.</span><div class="hero-actions"><a class="btn btn-primary" href="#biblioteca">Explorar a biblioteca <iconify-icon icon="lucide:arrow-up-right" aria-hidden="true"></iconify-icon></a><a class="btn btn-secondary" href="#como-usar">Como funciona <iconify-icon icon="lucide:arrow-right" aria-hidden="true"></iconify-icon></a></div><div class="hero-stats"><div class="stat"><strong data-counter="62">62</strong><small>skills no catálogo</small></div><div class="stat"><strong data-counter="8">8</strong><small>categorias</small></div><div class="stat"><strong data-counter="1">1</strong><small>comando para instalar</small></div></div></div><div class="hero-preview"><div class="terminal"><div class="terminal-bar"><div class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></div><span>~/seu-proximo-projeto</span><iconify-icon icon="lucide:terminal" aria-hidden="true"></iconify-icon></div><div class="terminal-body"><p class="terminal-comment"># uma nova habilidade começa aqui</p><div class="terminal-code" id="terminal-code" aria-hidden="true"></div><p class="sr-only">Exemplo ilustrativo de instalação: npx skills add https://github.com/anthropics/skills --skill frontend-design. A página não executa comandos.</p><div class="terminal-ready"><iconify-icon icon="lucide:circle-check" aria-hidden="true"></iconify-icon>Mais contexto para o seu agente.</div></div><div class="terminal-beam"></div></div><div class="preview-caption"><span>01 / ENCONTRE. COPIE. INSTALE.</span><span>EXEMPLO ILUSTRATIVO</span></div></div></div><div class="hero-bottom"><a href="#conceitos"><iconify-icon icon="lucide:arrow-down" aria-hidden="true"></iconify-icon>Primeiro, entenda a diferença</a><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" aria-label="Pausar animações"><iconify-icon icon="lucide:pause" aria-hidden="true"></iconify-icon><span>Pausar animações</span></button></div></div></section>
-<section class="section" id="conceitos" aria-labelledby="concept-title"><div class="wrap"><div class="section-top reveal"><div><div class="eyebrow">01 / O essencial</div><h2 id="concept-title">Skills ensinam.<br>MCPs conectam.</h2></div><p>Dois jeitos de dar mais contexto ao seu agente. Cada um resolve uma parte do trabalho.</p></div><div class="concept-grid"><article class="concept-card reveal"><div class="concept-heading"><div class="concept-symbol"><iconify-icon icon="lucide:book-open" aria-hidden="true"></iconify-icon></div><span class="concept-kind">INSTRUÇÕES / COMO FAZER</span></div><h3>Skills</h3><p>Pacotes de instruções, boas práticas e scripts que ensinam a IA a realizar uma tarefa. Uma skill, por si só, não conecta o agente a um novo serviço.</p><ul><li><iconify-icon icon="lucide:check" aria-hidden="true"></iconify-icon>Orientam o processo e os critérios de qualidade.</li><li><iconify-icon icon="lucide:check" aria-hidden="true"></iconify-icon>Podem funcionar em diferentes agentes compatíveis.</li><li><iconify-icon icon="lucide:check" aria-hidden="true"></iconify-icon>Dependem das ferramentas disponíveis no seu ambiente.</li></ul><div class="concept-example">Ex.: desenhar uma interface, revisar código ou planejar uma tarefa.</div></article><article class="concept-card reveal"><div class="concept-heading"><div class="concept-symbol"><iconify-icon icon="lucide:plug" aria-hidden="true"></iconify-icon></div><span class="concept-kind">FERRAMENTAS / COM O QUE FAZER</span></div><h3>MCPs</h3><p>O Model Context Protocol é um protocolo aberto para conectar a IA a ferramentas e dados externos. Um servidor MCP expõe as ferramentas que o agente pode usar.</p><ul><li><iconify-icon icon="lucide:check" aria-hidden="true"></iconify-icon>Conectam serviços, arquivos e outras fontes de dados.</li><li><iconify-icon icon="lucide:check" aria-hidden="true"></iconify-icon>São reutilizáveis em clientes compatíveis.</li><li><iconify-icon icon="lucide:check" aria-hidden="true"></iconify-icon>Podem exigir login e permissões de acesso.</li></ul><div class="concept-example">Ex.: consultar o GitHub, ler um arquivo do Figma ou controlar o navegador.</div></article></div><div class="analogy reveal"><iconify-icon icon="lucide:cooking-pot" aria-hidden="true"></iconify-icon><p>Pense assim: <strong>a skill é a receita.</strong> O MCP é a cozinha com fogão, geladeira e ingredientes.</p></div></div></section>
-<section class="section library" id="biblioteca" aria-labelledby="library-title"><div class="wrap"><div class="section-top reveal"><div><div class="eyebrow">02 / O catálogo</div><h2 id="library-title">Qual é a próxima tarefa?</h2></div><p>Comece pela intenção. Abra os detalhes e leve o comando para o seu terminal.</p></div><div class="tab-list" role="tablist" aria-label="Tipo de recurso"><button class="tab" id="tab-skills" role="tab" type="button" aria-controls="panel-skills" aria-selected="true"><iconify-icon icon="lucide:layers" aria-hidden="true"></iconify-icon>Skills <span class="tab-count" id="skills-count">62</span></button><button class="tab" id="tab-mcps" role="tab" type="button" aria-controls="panel-mcps" aria-selected="false" tabindex="-1"><iconify-icon icon="lucide:plug" aria-hidden="true"></iconify-icon>MCPs <span class="tab-count" id="mcps-count">5</span></button></div><div id="panel-skills" role="tabpanel" aria-labelledby="tab-skills"><p class="catalog-notice" id="catalog-notice"></p><div class="toolbar"><div class="category-chips" id="category-chips" role="group" aria-label="Filtrar por categoria"></div><label class="search-box"><iconify-icon icon="lucide:search" aria-hidden="true"></iconify-icon><span class="sr-only">Buscar skills por nome, descrição ou tag</span><input id="search" type="search" placeholder="Busque uma skill, uma tarefa ou uma tag..." autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></label><div class="select-wrap"><select id="category-select" aria-label="Selecionar categoria"></select><iconify-icon icon="lucide:chevron-down" aria-hidden="true"></iconify-icon></div></div><div class="results-meta"><span id="results-count" role="status" aria-live="polite" aria-atomic="true"></span><span class="green"><iconify-icon icon="lucide:terminal" aria-hidden="true"></iconify-icon>Do catálogo para o terminal</span></div><div class="harness-strip" aria-label="Exemplos de agentes; a compatibilidade varia por skill"><div class="harness-track" id="harness-track"></div></div><div id="skills-grid"></div></div><div id="panel-mcps" role="tabpanel" aria-labelledby="tab-mcps" hidden><div class="mcp-intro"><iconify-icon icon="lucide:info" aria-hidden="true"></iconify-icon><p><strong>Conecte ferramentas ao seu agente.</strong> Os comandos abaixo são para o Claude Code instalado. Outros clientes têm configurações próprias. Autenticação e permissões variam por servidor.</p></div><div class="results-meta"><span id="mcp-results" role="status" aria-live="polite">5 servidores MCP</span><span>Confira a documentação antes de instalar.</span></div><div class="card-grid" id="mcps-grid"></div></div><noscript><p>Ative o JavaScript para buscar e explorar o catálogo. Os conceitos e os requisitos continuam disponíveis nesta página.</p></noscript></div></section>
-<section class="section" id="como-usar" aria-labelledby="how-title"><div class="wrap"><div class="section-top reveal"><div><div class="eyebrow">03 / Do catálogo à prática</div><h2 id="how-title">Uma intenção.<br>Três passos.</h2></div><p>Você escolhe o que instalar. A página apenas apresenta e copia os comandos.</p></div><div class="steps"><article class="step reveal"><div class="step-num" aria-hidden="true">01</div><iconify-icon class="step-icon" icon="lucide:compass" aria-hidden="true"></iconify-icon><h3>Escolha a intenção</h3><p>Filtre pela categoria ou busque a tarefa que você quer realizar com o seu agente.</p></article><article class="step reveal"><div class="step-num" aria-hidden="true">02</div><iconify-icon class="step-icon" icon="lucide:scan-text" aria-hidden="true"></iconify-icon><h3>Leia os detalhes</h3><p>Confira o objetivo, os requisitos e o repositório. Revise as instruções antes de confiar uma tarefa à skill.</p></article><article class="step reveal"><div class="step-num" aria-hidden="true">03</div><iconify-icon class="step-icon" icon="lucide:terminal" aria-hidden="true"></iconify-icon><h3>Copie e instale</h3><p>Execute <code>npx skills add</code> com o endereço indicado, escolha seu agente no instalador e siga os passos da skill.</p></article></div></div></section>
-<section class="section" id="requisitos" aria-labelledby="requirements-title"><div class="wrap"><div class="section-top reveal"><div><div class="eyebrow">04 / Prepare o ambiente</div><h2 id="requirements-title">O que você precisa<br>ter instalado.</h2></div><p>Estes são os requisitos para instalar as skills. Servidores MCP podem pedir configurações adicionais.</p></div><div class="requirements-grid"><article class="requirement featured reveal"><div class="requirement-top"><iconify-icon icon="lucide:hexagon" aria-hidden="true"></iconify-icon><span>OBRIGATÓRIO</span></div><h3>Node.js</h3><p>Traz o npm e o npx, usados na instalação. Baixe a versão LTS em <a href="https://nodejs.org/" target="_blank" rel="noopener noreferrer">nodejs.org <span class="sr-only">(abre em nova aba)</span></a>.</p></article><article class="requirement reveal"><div class="requirement-top"><iconify-icon icon="lucide:terminal" aria-hidden="true"></iconify-icon><span>OBRIGATÓRIO</span></div><h3>Terminal</h3><p>Use o Terminal no macOS e no Linux ou o PowerShell no Windows para executar os comandos.</p></article><article class="requirement reveal"><div class="requirement-top"><iconify-icon icon="lucide:wifi" aria-hidden="true"></iconify-icon><span>OBRIGATÓRIO</span></div><h3>Internet</h3><p>As skills são buscadas no GitHub. Você precisa de conexão para baixar o instalador e os arquivos.</p></article><article class="requirement optional reveal"><div class="requirement-top"><iconify-icon icon="lucide:braces" aria-hidden="true"></iconify-icon><span>OPCIONAL / CONFORME A SKILL</span></div><h3>Python 3</h3><p>Útil para projetos Django e scripts locais. O Python Executor deste catálogo usa um serviço remoto; confira seus requisitos nos detalhes.</p></article><article class="requirement optional reveal"><div class="requirement-top"><iconify-icon icon="lucide:globe" aria-hidden="true"></iconify-icon><span>OPCIONAL / NAVEGAÇÃO</span></div><h3>Agent Browser</h3><p>Para a skill de navegação, execute <code>npm install -g agent-browser</code> e depois <code>agent-browser install</code>.</p></article></div><div class="check-terminal reveal"><div class="check-header"><iconify-icon icon="lucide:terminal" aria-hidden="true"></iconify-icon>Verificar a instalação</div><div class="check-body"><div class="check-commands"><code>node -v</code><code>npm -v</code><code>npx -v</code></div><p>O comando não foi reconhecido? Reabra o terminal após a instalação do Node.js e tente novamente.</p></div></div></div></section>
-</main>
-<footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">{ }</span>Dicionary Skills</a><div class="footer-right"><p>© <span id="year">2026</span> · Instale qualquer skill com <code>npx skills add</code></p><a class="back-top" href="#inicio" aria-label="Voltar ao início"><iconify-icon icon="lucide:arrow-up" aria-hidden="true"></iconify-icon></a></div></div></footer>
-<dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title" aria-describedby="detail-tagline"><div class="modal-top"><span id="detail-pill" class="category-pill"></span><button type="button" class="modal-close" id="modal-close" aria-label="Fechar detalhes" autofocus><iconify-icon icon="lucide:x" aria-hidden="true"></iconify-icon></button></div><div class="modal-content" id="modal-content"></div><div class="sr-only" id="copy-announcer" role="status" aria-live="polite" aria-atomic="true"></div></dialog>
-<div class="sr-only" id="announcer" role="status" aria-live="polite" aria-atomic="true"></div>
-<script>
-'use strict';
-// Os dados do catálogo ficam neste arquivo, sem requisições ou armazenamento.
-// Campos opcionais: repo, source, verified, note e installs (somente com fonte).
-const categories = [
-  {id:'pesquisa',name:'Pesquisa',icon:'search'},
-  {id:'design',name:'Design',icon:'palette'},
-  {id:'codigo',name:'Código',icon:'code'},
-  {id:'automacao',name:'Automação',icon:'settings-2'},
-  {id:'planejamento',name:'Planejamento',icon:'compass'},
-  {id:'midia',name:'Mídia & IA',icon:'clapperboard'},
-  {id:'marketing',name:'Marketing',icon:'trending-up'},
-  {id:'infra',name:'Infra & Segurança',icon:'shield-check'}
-];
-const skills = [
-  {
-    "id": "web-search",
-    "cat": "pesquisa",
-    "name": "web-search",
-    "tagline": "Pesquise com Tavily e Exa e extraia conteúdo de páginas pela CLI inference.sh.",
-    "summary": "Orienta buscas web e extração de conteúdo com aplicativos Tavily e Exa pela CLI inference.sh. Inclui exemplos de respostas com fontes e de combinação dos resultados com modelos de linguagem.",
-    "highlights": [
-      "Busca com Tavily e Exa",
-      "Extração de texto a partir de URLs",
-      "Exemplos de pesquisa seguida de síntese"
-    ],
-    "tags": [
-      "busca web",
-      "extração",
-      "inference.sh"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/skillssh/skills --skill web-search"
-      }
-    ],
-    "repo": "https://github.com/skillssh/skills",
-    "source": "https://github.com/skillssh/skills/blob/0cbf91c26ada28702c79962406286f0c14292150/tools/llm/web-search/SKILL.md",
-    "verified": true,
-    "note": "O endereço skillssh/skills redireciona para inference-sh/skills; repo e comando do catálogo foram preservados. O uso documentado depende da CLI belt e de autenticação no serviço inference.sh."
-  },
-  {
-    "id": "find-skills",
-    "cat": "pesquisa",
-    "name": "find-skills",
-    "tagline": "Encontre skills instaláveis para uma necessidade e confira suas fontes.",
-    "summary": "Ajuda a identificar capacidades disponíveis como skills no ecossistema aberto. Orienta a pesquisa pela CLI Skills, a avaliação das fontes e a apresentação de opções de instalação.",
-    "highlights": [
-      "Busca por palavras-chave na CLI Skills",
-      "Verificação da origem antes de recomendar",
-      "Apresentação de comandos de instalação"
-    ],
-    "tags": [
-      "descoberta",
-      "skills"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/vercel-labs/skills --skill find-skills"
-      }
-    ],
-    "repo": "https://github.com/vercel-labs/skills",
-    "source": "https://github.com/vercel-labs/skills/blob/b716f9dc2ba36b6aa8f0080615e5a3a6caeac63b/skills/find-skills/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "agent-browser",
-    "cat": "pesquisa",
-    "name": "agent-browser",
-    "tagline": "Automatize navegação, formulários, capturas e extração de dados no navegador.",
-    "summary": "Apresenta a CLI agent-browser para interação com páginas por Chrome ou Chromium via CDP. O arquivo atual funciona como entrada para guias versionados de navegação, testes exploratórios e outras tarefas especializadas.",
-    "highlights": [
-      "Snapshots de acessibilidade com referências de elementos",
-      "Preenchimento de formulários e capturas de tela",
-      "Guias especializados para testes e aplicativos Electron"
-    ],
-    "tags": [
-      "navegador",
-      "automação",
-      "testes"
-    ],
-    "install": [
-      {
-        "label": "Instalar a CLI",
-        "cmd": "npm install -g agent-browser"
-      },
-      {
-        "label": "Instalar o navegador",
-        "cmd": "agent-browser install"
-      },
-      {
-        "label": "Adicionar as skills do repositório",
-        "cmd": "npx skills add https://github.com/vercel-labs/agent-browser"
-      }
-    ],
-    "repo": "https://github.com/vercel-labs/agent-browser",
-    "source": "https://github.com/vercel-labs/agent-browser/blob/f18b8bb5275ea2be22fca5e6856886827468f41e/skills/agent-browser/SKILL.md",
-    "verified": true,
-    "note": "O SKILL atual é uma entrada de descoberta; os guias de uso são fornecidos pela própria CLI. Os três comandos foram apenas registrados, não executados."
-  },
-  {
-    "id": "grill-with-docs",
-    "cat": "pesquisa",
-    "name": "grill-with-docs",
-    "tagline": "Refine planos por entrevista e registre glossário e decisões arquiteturais.",
-    "summary": "Combina uma entrevista de aprofundamento com a construção do modelo de domínio do projeto. Delega às skills grilling e domain-modeling para esclarecer decisões e manter glossário e registros arquiteturais.",
-    "highlights": [
-      "Entrevista para refinar planos e decisões",
-      "Registro de terminologia no glossário",
-      "Documentação de decisões em ADRs"
-    ],
-    "tags": [
-      "entrevista",
-      "documentação",
-      "domínio"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/mattpocock/skills --skill grill-with-docs"
-      }
-    ],
-    "repo": "https://github.com/mattpocock/skills",
-    "source": "https://github.com/mattpocock/skills/blob/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/engineering/grill-with-docs/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "research",
-    "cat": "pesquisa",
-    "name": "research",
-    "tagline": "Delegue pesquisa documental e receba um registro Markdown com fontes por afirmação.",
-    "summary": "Investiga perguntas em documentação oficial, código-fonte, especificações e APIs de primeira parte. Orienta um agente em segundo plano a registrar os resultados em um arquivo Markdown com fontes para cada afirmação.",
-    "highlights": [
-      "Pesquisa em fontes primárias",
-      "Delegação com contexto novo",
-      "Resultados em Markdown dentro do repositório"
-    ],
-    "tags": [
-      "pesquisa",
-      "fontes primárias",
-      "documentação"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/mattpocock/skills --skill research"
-      }
-    ],
-    "repo": "https://github.com/mattpocock/skills",
-    "source": "https://github.com/mattpocock/skills/blob/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/engineering/research/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "teach",
-    "cat": "pesquisa",
-    "name": "teach",
-    "tagline": "Estruture aprendizado contínuo com missão, aulas e registros de aprendizagem.",
-    "summary": "Organiza o diretório atual como um espaço de ensino acompanhado ao longo de várias sessões. Mantém missão, recursos, aulas HTML e registros de aprendizagem para orientar a progressão do aluno.",
-    "highlights": [
-      "Aulas HTML sobre tópicos delimitados",
-      "Missão e recursos de estudo documentados",
-      "Prática de recuperação, espaçamento e intercalação"
-    ],
-    "tags": [
-      "ensino",
-      "aprendizagem",
-      "HTML"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/mattpocock/skills --skill teach"
-      }
-    ],
-    "repo": "https://github.com/mattpocock/skills",
-    "source": "https://github.com/mattpocock/skills/blob/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/productivity/teach/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "ask-matt",
-    "cat": "pesquisa",
-    "name": "ask-matt",
-    "tagline": "Escolha a skill ou o fluxo do repositório adequado à situação.",
-    "summary": "Funciona como um roteador para as skills e os fluxos do repositório de Matt Pocock. Orienta a passagem da ideia à entrega e exige consultar a definição real antes de explicar ou recomendar uma skill.",
-    "highlights": [
-      "Roteamento entre skills do repositório",
-      "Orientação do fluxo de ideia até entrega",
-      "Consulta do SKILL antes de recomendar etapas"
-    ],
-    "tags": [
-      "orientação",
-      "fluxos",
-      "skills"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/mattpocock/skills --skill ask-matt"
-      }
-    ],
-    "repo": "https://github.com/mattpocock/skills",
-    "source": "https://github.com/mattpocock/skills/blob/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/engineering/ask-matt/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "obsidian-vault",
-    "cat": "pesquisa",
-    "name": "obsidian-vault",
-    "tagline": "Registro histórico de busca e organização de notas com wikilinks e índices.",
-    "summary": "A versão histórica orienta buscar, criar e organizar notas do Obsidian com wikilinks e notas de índice. A skill foi removida do repositório atual e continha um caminho fixo para o vault pessoal do autor.",
-    "highlights": [
-      "Busca histórica por nome e conteúdo",
-      "Organização histórica por wikilinks e índices",
-      "Caminho de vault pessoal fixado no arquivo antigo"
-    ],
-    "tags": [
-      "Obsidian",
-      "notas",
-      "histórico"
-    ],
-    "install": [
-      {
-        "label": "Comando original / disponibilidade atual não confirmada",
-        "cmd": "npx skills add https://github.com/mattpocock/skills --skill obsidian-vault"
-      }
-    ],
-    "repo": "https://github.com/mattpocock/skills",
-    "source": "https://github.com/mattpocock/skills/blob/f958fa17c1b62c3f7be38fc09512669acf6b64fc/skills/personal/obsidian-vault/SKILL.md",
-    "verified": false,
-    "note": "Fonte histórica confirmada, mas fonte atual da skill não confirmada: removida em 5 de agosto de 2026. O arquivo antigo fixa o caminho do vault pessoal do autor; não é uma configuração universal. Repositório, slug e comando do catálogo preservados, sem garantia de instalação atual."
-  },
-  {
-    "id": "extract-design-system",
-    "cat": "design",
-    "name": "extract-design-system",
-    "tagline": "Extraia cores, fontes e escalas de um site público para arquivos iniciais de tokens.",
-    "summary": "Orienta a extração de primitivas visuais de um site público para iniciar tokens locais de um projeto. Os resultados são pontos de partida revisáveis, não uma biblioteca completa nem uma reprodução pixel a pixel.",
-    "highlights": [
-      "Extração de cores, fontes, espaços e raios",
-      "Arquivos iniciais de tokens em JSON e CSS",
-      "Revisão antes de alterar estilos existentes"
-    ],
-    "tags": [
-      "tokens",
-      "design system",
-      "extração"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/arvindrk/extract-design-system --skill extract-design-system"
-      }
-    ],
-    "repo": "https://github.com/arvindrk/extract-design-system",
-    "source": "https://github.com/arvindrk/extract-design-system/blob/1873741ba8dea755e35e6e15134f7918cd58e036/skills/extract-design-system/SKILL.md",
-    "verified": true,
-    "note": "A própria fonte limita o resultado a tokens e arquivos iniciais; não promete extrair uma biblioteca de componentes completa nem reproduzir todo o produto."
-  },
-  {
-    "id": "frontend-design",
-    "cat": "design",
-    "name": "frontend-design",
-    "tagline": "Defina uma direção visual específica para o projeto, sem depender de padrões genéricos.",
-    "summary": "Orienta a criação ou reformulação de interfaces com escolhas deliberadas de tipografia, paleta e composição. Propõe fundamentar a identidade no assunto e no público, planejar a execução e revisar o resultado contra o briefing.",
-    "highlights": [
-      "Direção visual ligada ao assunto e ao público",
-      "Escolhas intencionais de tipografia e composição",
-      "Crítica do resultado em relação ao briefing"
-    ],
-    "tags": [
-      "frontend",
-      "identidade visual",
-      "tipografia"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/anthropics/skills --skill frontend-design"
-      }
-    ],
-    "repo": "https://github.com/anthropics/skills",
-    "source": "https://github.com/anthropics/skills/blob/2c5958ecac7cee2b583967a2c4981d0f4a75c579/skills/frontend-design/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "landing-page-design",
-    "cat": "design",
-    "name": "landing-page-design",
-    "tagline": "Organize hero, chamadas para ação e prova social com foco em conversão.",
-    "summary": "Reúne orientações de layout e redação visual para páginas de produto e aquisição. Aborda hero, chamadas para ação, prova social, formulários e adaptação mobile, com exemplos usando a CLI inference.sh.",
-    "highlights": [
-      "Estrutura do conteúdo acima da dobra",
-      "Orientações de texto e desenho de CTAs",
-      "Prova social, formulários e layout mobile"
-    ],
-    "tags": [
-      "landing page",
-      "conversão",
-      "UX"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/skillssh/skills --skill landing-page-design"
-      }
-    ],
-    "repo": "https://github.com/skillssh/skills",
-    "source": "https://github.com/skillssh/skills/blob/0cbf91c26ada28702c79962406286f0c14292150/guides/design/landing-page-design/SKILL.md",
-    "verified": true,
-    "note": "O endereço skillssh/skills redireciona para inference-sh/skills; repo e comando do catálogo foram preservados. Os exemplos de geração visual dependem da CLI belt e do serviço inference.sh."
-  },
-  {
-    "id": "web-design-guidelines",
-    "cat": "design",
-    "name": "web-design-guidelines",
-    "tagline": "Revise arquivos de interface conforme as Web Interface Guidelines da Vercel.",
-    "summary": "Orienta a revisão de código de interface com as diretrizes web publicadas pela Vercel. Busca as regras atualizadas, aplica-as aos arquivos indicados e relata ocorrências no formato arquivo e linha.",
-    "highlights": [
-      "Consulta das diretrizes antes da revisão",
-      "Análise de arquivos ou padrões fornecidos",
-      "Achados com localização por arquivo e linha"
-    ],
-    "tags": [
-      "revisão UI",
-      "acessibilidade",
-      "Vercel"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines"
-      }
-    ],
-    "repo": "https://github.com/vercel-labs/agent-skills",
-    "source": "https://github.com/vercel-labs/agent-skills/blob/1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62/skills/web-design-guidelines/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "ui-ux-pro-max",
-    "cat": "design",
-    "name": "ui-ux-pro-max",
-    "tagline": "Consulte orientações locais de UI/UX para cores, fontes, layouts e implementação.",
-    "summary": "Reúne dados pesquisáveis e orientações de UI/UX para interfaces web, mobile e desktop. Organiza a seleção de estilos, paletas, tipografia e recomendações por stack, priorizando acessibilidade e interação.",
-    "highlights": [
-      "Busca local de estilos, paletas e fontes",
-      "Geração e persistência de design systems",
-      "Regras de acessibilidade, interação e responsividade"
-    ],
-    "tags": [
-      "UI/UX",
-      "design system",
-      "acessibilidade"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max"
-      }
-    ],
-    "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-    "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/6ae86f61f520d6ca229d2f40e070410638c908c5/.claude/skills/ui-ux-pro-max/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "design-taste-frontend",
-    "cat": "design",
-    "name": "design-taste-frontend",
-    "tagline": "Construa sites com identidade própria, imagens reais e revisão no navegador.",
-    "summary": "Orienta sites institucionais e de produto com um sistema visual coerente e conteúdo específico para o cliente. Define regras de composição, imagens e movimento, além de verificações e um critério de conclusão no navegador real.",
-    "highlights": [
-      "Composição e bordas consistentes entre seções",
-      "Fotografia e interface real do produto",
-      "Revisão de layout em diferentes larguras"
-    ],
-    "tags": [
-      "frontend",
-      "direção visual",
-      "qualidade"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/leonxlnx/taste-skill --skill design-taste-frontend"
-      }
-    ],
-    "repo": "https://github.com/leonxlnx/taste-skill",
-    "source": "https://github.com/leonxlnx/taste-skill/blob/f6b76575f949707b4e3c37cd86cb44b0b98643e8/skills/taste-skill/SKILL.md",
-    "verified": true,
-    "note": "O diretório chama-se taste-skill, mas o campo name do SKILL declara exatamente design-taste-frontend. A fonte documenta dependências de Node e navegador real para suas verificações."
-  },
-  {
-    "id": "design-mobile-apps",
-    "cat": "design",
-    "name": "design-mobile-apps",
-    "tagline": "Crie telas no Sleek e leve os projetos para React Native ou HTML.",
-    "summary": "Orienta a criação e edição de projetos e telas mobile por meio da API do Sleek. Também documenta a obtenção de HTML e imagens e o encaminhamento da implementação para React Native ou HTML.",
-    "highlights": [
-      "Criação e edição de telas a partir de briefing",
-      "Consulta de HTML e renders dos projetos",
-      "Orientações de implementação em React Native ou HTML"
-    ],
-    "tags": [
-      "mobile",
-      "Sleek",
-      "React Native"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/designed-by-ai/skills --skill design-mobile-apps"
-      }
-    ],
-    "repo": "https://github.com/designed-by-ai/skills",
-    "source": "https://github.com/designed-by-ai/skills/blob/03c20aec6dcedb5fabfb03dc37982eb52ef19ed6/skills/design-mobile-apps/SKILL.md",
-    "verified": true,
-    "note": "Depende do serviço Sleek e de autenticação com SLEEK_API_KEY; instalar a skill não fornece credenciais nem acesso ao serviço."
-  },
-  {
-    "id": "review-animations",
-    "cat": "design",
-    "name": "review-animations",
-    "tagline": "Avalie código de movimento por timing, física, desempenho e acessibilidade.",
-    "summary": "Revisa especificamente código de animação segundo os critérios de design de movimento de Emil Kowalski. Relata problemas de duração, easing, origem, interrupção e acessibilidade em uma tabela acompanhada de parecer.",
-    "highlights": [
-      "Verificação de easing, duração e origem",
-      "Análise de interrupção e propriedades animadas",
-      "Tabela de achados e parecer final"
-    ],
-    "tags": [
-      "animação",
-      "revisão",
-      "acessibilidade"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/emilkowalski/skills --skill review-animations"
-      }
-    ],
-    "repo": "https://github.com/emilkowalski/skills",
-    "source": "https://github.com/emilkowalski/skills/blob/0f2e23b32bb1265e84cff8d3e75785fec953fb1b/skills/review-animations/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "apple-design",
-    "cat": "design",
-    "name": "apple-design",
-    "tagline": "Aplique gestos, molas e continuidade física inspirados no design da Apple.",
-    "summary": "Traduz princípios de interfaces fluidas apresentados pela Apple para tecnologias web. Aborda manipulação direta, velocidade, molas, transições interrompíveis, materiais, tipografia e movimento reduzido.",
-    "highlights": [
-      "Gestos com acompanhamento contínuo do ponteiro",
-      "Molas e transições que preservam velocidade",
-      "Materiais, profundidade e movimento reduzido"
-    ],
-    "tags": [
-      "interação",
-      "Apple",
-      "animação"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/emilkowalski/skills --skill apple-design"
-      }
-    ],
-    "repo": "https://github.com/emilkowalski/skills",
-    "source": "https://github.com/emilkowalski/skills/blob/0f2e23b32bb1265e84cff8d3e75785fec953fb1b/skills/apple-design/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "pick-ui-library",
-    "cat": "design",
-    "name": "pick-ui-library",
-    "tagline": "Associe uma tarefa frontend a uma biblioteca de uma lista curada.",
-    "summary": "Recomenda bibliotecas para necessidades concretas como notificações, drawers, gráficos e arrastar e soltar. Verifica as dependências existentes e evita trocar bibliotecas sem pedido quando o projeto já utiliza outra opção.",
-    "highlights": [
-      "Consulta das dependências do projeto",
-      "Escolhas para componentes, gráficos e movimento",
-      "Recomendação focada na tarefa apresentada"
-    ],
-    "tags": [
-      "bibliotecas",
-      "frontend",
-      "componentes"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/emilkowalski/skills --skill pick-ui-library"
-      }
-    ],
-    "repo": "https://github.com/emilkowalski/skills",
-    "source": "https://github.com/emilkowalski/skills/blob/0f2e23b32bb1265e84cff8d3e75785fec953fb1b/skills/pick-ui-library/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "django",
-    "cat": "codigo",
-    "name": "django",
-    "tagline": "Framework web Python; a skill específica não foi identificada no briefing.",
-    "summary": "Django é um framework web para Python, conforme sua página oficial. O briefing não informa o repositório de uma skill específica, portanto esta entrada não atribui capacidades de agente nem um comando de instalação.",
-    "highlights": [
-      "Framework web para Python",
-      "Repositório da skill não informado",
-      "Nenhum comando de instalação atribuído"
-    ],
-    "tags": [
-      "Django",
-      "Python"
-    ],
-    "install": [],
-    "repo": null,
-    "source": "https://www.djangoproject.com/",
-    "verified": false,
-    "note": "Não foi confirmada uma fonte de skill específica. A página oficial consultada descreve o framework Django, não uma skill; repo é null e install permanece vazio, conforme o briefing."
-  },
-  {
-    "id": "python-executor",
-    "cat": "codigo",
-    "name": "python-executor",
-    "tagline": "Execute Python no ambiente remoto documentado pela inference.sh.",
-    "summary": "Orienta a execução de código Python em um ambiente isolado acessado pela CLI inference.sh. Mostra exemplos de processamento de dados, extração web, imagens e arquivos com bibliotecas pré-instaladas.",
-    "highlights": [
-      "Execução remota pelo aplicativo Python Executor",
-      "Exemplos com dados, imagens e requisições HTTP",
-      "Captura de saída e arquivos produzidos"
-    ],
-    "tags": [
-      "Python",
-      "sandbox",
-      "inference.sh"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/skillssh/skills --skill python-executor"
-      }
-    ],
-    "repo": "https://github.com/skillssh/skills",
-    "source": "https://github.com/skillssh/skills/blob/0cbf91c26ada28702c79962406286f0c14292150/tools/utilities/python-executor/SKILL.md",
-    "verified": true,
-    "note": "O endereço skillssh/skills redireciona para inference-sh/skills; repo e comando do catálogo foram preservados. A execução documentada é remota, pelo serviço inference.sh, e não instala um executor Python local."
-  },
-  {
-    "id": "superpowers",
-    "cat": "codigo",
-    "name": "superpowers",
-    "tagline": "Metodologia e conjunto de skills para planejar, implementar, testar e revisar software.",
-    "summary": "É um conjunto de skills e instruções que estrutura o trabalho de agentes de programação. Articula descoberta de requisitos, planos, desenvolvimento orientado a testes, execução e revisão, em vez de representar uma única skill chamada superpowers.",
-    "highlights": [
-      "Descoberta e validação do design antes do código",
-      "Planejamento com tarefas verificáveis",
-      "Execução com TDD e revisão do trabalho"
-    ],
-    "tags": [
-      "engenharia",
-      "fluxos",
-      "agentes"
-    ],
-    "install": [
-      {
-        "label": "Adicionar o conjunto de skills",
-        "cmd": "npx skills add https://github.com/obra/superpowers"
-      }
-    ],
-    "repo": "https://github.com/obra/superpowers",
-    "source": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/using-superpowers/SKILL.md",
-    "verified": true,
-    "note": "Superpowers é o nome do conjunto e da metodologia, não de um SKILL com esse name. A descrição usa o README do projeto e o SKILL using-superpowers; o comando sem --skill foi mantido conforme o briefing."
-  },
-  {
-    "id": "tdd",
-    "cat": "codigo",
-    "name": "tdd",
-    "tagline": "Use ciclos vermelho e verde com testes de comportamento em interfaces públicas.",
-    "summary": "Define uma disciplina de desenvolvimento test-first baseada em comportamento observável, não em detalhes internos. Orienta a escolha das interfaces de teste, o uso de mocks e o ciclo vermelho, verde e refatoração.",
-    "highlights": [
-      "Testes de comportamento por interfaces públicas",
-      "Escolha de pontos de teste estáveis",
-      "Regras do ciclo vermelho, verde e refatoração"
-    ],
-    "tags": [
-      "TDD",
-      "testes",
-      "refatoração"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/mattpocock/skills --skill tdd"
-      }
-    ],
-    "repo": "https://github.com/mattpocock/skills",
-    "source": "https://github.com/mattpocock/skills/blob/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/engineering/tdd/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "codebase-design",
-    "cat": "codigo",
-    "name": "codebase-design",
-    "tagline": "Desenhe módulos profundos com interfaces pequenas e pontos de teste claros.",
-    "summary": "Estabelece vocabulário e princípios para projetar módulos que concentram comportamento atrás de interfaces reduzidas. Relaciona profundidade, pontos de separação, adaptadores e testabilidade para orientar o desenho da base de código.",
-    "highlights": [
-      "Vocabulário de módulo, interface e profundidade",
-      "Princípios para localizar responsabilidades",
-      "Desenho de interfaces que também sejam superfícies de teste"
-    ],
-    "tags": [
-      "arquitetura",
-      "módulos",
-      "testabilidade"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/mattpocock/skills --skill codebase-design"
-      }
-    ],
-    "repo": "https://github.com/mattpocock/skills",
-    "source": "https://github.com/mattpocock/skills/blob/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/engineering/codebase-design/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "improve-codebase-architecture",
-    "cat": "codigo",
-    "name": "improve-codebase-architecture",
-    "tagline": "Encontre oportunidades arquiteturais e compare alternativas em um relatório HTML.",
-    "summary": "Investiga atritos da base de código e identifica oportunidades de tornar módulos mais profundos e testáveis. Apresenta candidatos em um relatório HTML visual e aprofunda a alternativa escolhida por entrevista.",
-    "highlights": [
-      "Relatório HTML com candidatos de refatoração",
-      "Diagramas de antes e depois por candidato",
-      "Discussão da opção escolhida e respeito aos ADRs"
-    ],
-    "tags": [
-      "arquitetura",
-      "refatoração",
-      "HTML"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/mattpocock/skills --skill improve-codebase-architecture"
-      }
-    ],
-    "repo": "https://github.com/mattpocock/skills",
-    "source": "https://github.com/mattpocock/skills/blob/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/engineering/improve-codebase-architecture/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "domain-modeling",
-    "cat": "codigo",
-    "name": "domain-modeling",
-    "tagline": "Refine termos do projeto e registre glossário e decisões de domínio.",
-    "summary": "Orienta a construção ativa de um modelo de domínio durante discussões de design. Questiona termos ambíguos, explora cenários e atualiza glossários e decisões arquiteturais quando o entendimento se consolida.",
-    "highlights": [
-      "Questionamento de termos e cenários limítrofes",
-      "Atualização do glossário durante a conversa",
-      "Registro criterioso de decisões em ADRs"
-    ],
-    "tags": [
-      "domínio",
-      "glossário",
-      "ADRs"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/mattpocock/skills --skill domain-modeling"
-      }
-    ],
-    "repo": "https://github.com/mattpocock/skills",
-    "source": "https://github.com/mattpocock/skills/blob/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/engineering/domain-modeling/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "diagnosing-bugs",
-    "cat": "codigo",
-    "name": "diagnosing-bugs",
-    "tagline": "Crie um sinal reproduzível e investigue causas antes de corrigir bugs difíceis.",
-    "summary": "Estrutura o diagnóstico de falhas e regressões de desempenho a partir de um ciclo de feedback confiável. Orienta reprodução, minimização, hipóteses, instrumentação e correção com teste de regressão, protegendo informações sensíveis.",
-    "highlights": [
-      "Construção de um sinal de falha verificável",
-      "Reprodução mínima e teste de hipóteses",
-      "Correção com teste de regressão e limpeza"
-    ],
-    "tags": [
-      "debugging",
-      "regressão",
-      "diagnóstico"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/mattpocock/skills --skill diagnosing-bugs"
-      }
-    ],
-    "repo": "https://github.com/mattpocock/skills",
-    "source": "https://github.com/mattpocock/skills/blob/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/engineering/diagnosing-bugs/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "code-review",
-    "cat": "codigo",
-    "name": "code-review",
-    "tagline": "Compare mudanças com os padrões do projeto e com a especificação original.",
-    "summary": "Revisa o diff desde uma referência Git fixa por dois eixos independentes: padrões e especificação. Executa as análises em subagentes paralelos e reúne os achados lado a lado.",
-    "highlights": [
-      "Comparação desde commit, branch, tag ou merge-base",
-      "Análises paralelas de padrões e especificação",
-      "Relato agregado dos dois eixos de revisão"
-    ],
-    "tags": [
-      "code review",
-      "especificação",
-      "Git"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/mattpocock/skills --skill code-review"
-      }
-    ],
-    "repo": "https://github.com/mattpocock/skills",
-    "source": "https://github.com/mattpocock/skills/blob/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/engineering/code-review/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "resolving-merge-conflicts",
-    "cat": "codigo",
-    "name": "resolving-merge-conflicts",
-    "tagline": "Registro histórico de resolução de conflitos preservando a intenção dos dois lados.",
-    "summary": "A versão histórica orienta investigar a origem de conflitos em merges ou rebases e preservar as intenções das mudanças. A skill foi removida da árvore atual, embora permaneça uma página de documentação arquivada.",
-    "highlights": [
-      "Consulta histórica de commits, PRs e issues",
-      "Resolução de trechos sem inventar comportamento",
-      "Execução histórica dos checks antes de concluir o merge"
-    ],
-    "tags": [
-      "Git",
-      "conflitos",
-      "histórico"
-    ],
-    "install": [
-      {
-        "label": "Comando original / disponibilidade atual não confirmada",
-        "cmd": "npx skills add https://github.com/mattpocock/skills --skill resolving-merge-conflicts"
-      }
-    ],
-    "repo": "https://github.com/mattpocock/skills",
-    "source": "https://github.com/mattpocock/skills/blob/153fc1b93de6584562765cdce299324e1ff9e661/skills/engineering/resolving-merge-conflicts/SKILL.md",
-    "verified": false,
-    "note": "Fonte histórica confirmada, mas fonte atual da skill não confirmada: removida em 24 de setembro de 2026. A documentação atual a marca como arquivada e sem substituta dedicada. Slug, repositório e comando do catálogo preservados, sem garantia de instalação atual."
-  },
-  {
-    "id": "setup-pre-commit",
-    "cat": "codigo",
-    "name": "setup-pre-commit",
-    "tagline": "Prepare Husky, lint-staged e verificações de formatação, tipos e testes.",
-    "summary": "Orienta a configuração de hooks pre-commit com Husky e lint-staged para executar Prettier nos arquivos preparados. Acrescenta verificações de tipos e testes quando os scripts existem e adapta os comandos ao gerenciador de pacotes do projeto.",
-    "highlights": [
-      "Hook pre-commit com Husky",
-      "Prettier nos arquivos staged via lint-staged",
-      "Verificação de tipos e testes conforme os scripts existentes"
-    ],
-    "tags": [
-      "pre-commit",
-      "Husky",
-      "qualidade"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/mattpocock/skills --skill setup-pre-commit"
-      }
-    ],
-    "repo": "https://github.com/mattpocock/skills",
-    "source": "https://github.com/mattpocock/skills/blob/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/misc/setup-pre-commit/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "vercel-react-best-practices",
-    "cat": "codigo",
-    "name": "vercel-react-best-practices",
-    "tagline": "Revise React e Next.js com foco em carregamento, bundles e renderização.",
-    "summary": "Reúne orientações da Vercel para escrever, revisar e refatorar aplicações React e Next.js com foco em desempenho. Prioriza eliminar carregamentos em cascata, reduzir bundles e melhorar busca de dados e renderização.",
-    "highlights": [
-      "Eliminação de carregamentos em cascata",
-      "Otimização de tamanho de bundle",
-      "Padrões de busca de dados e redução de re-renderizações"
-    ],
-    "tags": [
-      "React",
-      "Next.js",
-      "desempenho"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/vercel-labs/agent-skills --skill vercel-react-best-practices"
-      }
-    ],
-    "repo": "https://github.com/vercel-labs/agent-skills",
-    "source": "https://github.com/vercel-labs/agent-skills/blob/1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62/skills/react-best-practices/SKILL.md",
-    "verified": true,
-    "note": "O diretório é react-best-practices; o campo name no SKILL declara exatamente vercel-react-best-practices, preservado no catálogo e no seletor."
-  },
-  {
-    "id": "supabase-postgres-best-practices",
-    "cat": "codigo",
-    "name": "supabase-postgres-best-practices",
-    "tagline": "Oriente SQL, schemas, migrações, RLS e desempenho de PostgreSQL.",
-    "summary": "Reúne regras mantidas pela Supabase para PostgreSQL, inclusive quando executado fora da plataforma. Abrange escrita de SQL, schemas, migrações, segurança por linha, índices, conexões e diagnóstico de desempenho.",
-    "highlights": [
-      "Revisão de consultas, índices e planos de execução",
-      "Orientações de schema, migrações e políticas RLS",
-      "Gestão de conexões, concorrência e bloqueios"
-    ],
-    "tags": [
-      "PostgreSQL",
-      "Supabase",
-      "SQL"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/supabase/agent-skills --skill supabase-postgres-best-practices"
-      }
-    ],
-    "repo": "https://github.com/supabase/agent-skills",
-    "source": "https://github.com/supabase/agent-skills/blob/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "shadcn",
-    "cat": "codigo",
-    "name": "shadcn",
-    "tagline": "Gerencie componentes, registros e projetos shadcn/ui a partir do contexto real.",
-    "summary": "Orienta a busca, adição, composição, estilização e diagnóstico de componentes shadcn/ui. Usa a configuração do projeto e a documentação dos componentes para trabalhar com registros, presets e sistemas de design.",
-    "highlights": [
-      "Consulta do contexto e dos componentes instalados",
-      "Busca e adição de componentes em registros",
-      "Composição de UI e aplicação de presets"
-    ],
-    "tags": [
-      "shadcn/ui",
-      "componentes",
-      "frontend"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/shadcn/ui --skill shadcn"
-      }
-    ],
-    "repo": "https://github.com/shadcn/ui",
-    "source": "https://github.com/shadcn/ui/blob/e62c9435fff729a175f38983dee73b2cb4f6a069/skills/shadcn/SKILL.md",
-    "verified": true,
-    "note": "O endereço shadcn/ui redireciona para shadcn-ui/ui. O repo e o comando fornecidos no briefing foram preservados, sem troca silenciosa."
-  },
-  {
-    "id": "verification-before-completion",
-    "cat": "codigo",
-    "name": "verification-before-completion",
-    "tagline": "Exija saída recente dos checks antes de afirmar que o trabalho está pronto.",
-    "summary": "Define uma etapa de comprovação antes de declarar que uma alteração está concluída, corrigida ou passando nos testes. Exige identificar o comando adequado, executá-lo por completo e conferir sua saída antes de anunciar sucesso.",
-    "highlights": [
-      "Identificação do comando que prova a afirmação",
-      "Execução completa e recente da verificação",
-      "Conferência de saída, falhas e código de retorno"
-    ],
-    "tags": [
-      "verificação",
-      "testes",
-      "evidências"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/obra/superpowers --skill verification-before-completion"
-      }
-    ],
-    "repo": "https://github.com/obra/superpowers",
-    "source": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "webapp-testing",
-    "cat": "codigo",
-    "name": "webapp-testing",
-    "tagline": "Teste aplicações locais com Playwright, capturas e logs do navegador.",
-    "summary": "Orienta a interação e os testes de aplicações web locais com scripts Python Playwright. Oferece um auxiliar para o ciclo de vida dos servidores e um fluxo de reconhecimento antes de verificar comportamentos da interface.",
-    "highlights": [
-      "Scripts Python Playwright para aplicações locais",
-      "Auxiliar para iniciar e encerrar servidores",
-      "Capturas de tela e consulta de logs do navegador"
-    ],
-    "tags": [
-      "Playwright",
-      "testes web",
-      "QA"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/anthropics/skills --skill webapp-testing"
-      }
-    ],
-    "repo": "https://github.com/anthropics/skills",
-    "source": "https://github.com/anthropics/skills/blob/2c5958ecac7cee2b583967a2c4981d0f4a75c579/skills/webapp-testing/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "caveman",
-    "cat": "automacao",
-    "name": "caveman",
-    "tagline": "Adote respostas concisas com prioridade para a resposta e preservação dos fatos técnicos.",
-    "summary": "Define um estilo de resposta enxuto que elimina cerimônia e mantém o conteúdo técnico. O modo persiste até ser desativado e exige preservar literalmente comandos, identificadores e valores importantes.",
-    "highlights": [
-      "Resposta principal antes da explicação",
-      "Preservação de fatos e identificadores técnicos",
-      "Modo persistente com desativação explícita"
-    ],
-    "tags": [
-      "concisão",
-      "comunicação",
-      "estilo"
-    ],
-    "install": [
-      {
-        "label": "Adicionar o conjunto de skills",
-        "cmd": "npx skills add https://github.com/juliusbrussee/caveman"
-      }
-    ],
-    "repo": "https://github.com/juliusbrussee/caveman",
-    "source": "https://github.com/juliusbrussee/caveman/blob/b4ee71d557d96e3cbc14f88fa6e953a1362865f5/skills/caveman/SKILL.md",
-    "verified": true,
-    "note": "O comando sem --skill segue a seleção do catálogo e aponta para um repositório com várias skills. Seu conteúdo foi tratado apenas como dado e não foi ativado na redação deste catálogo."
-  },
-  {
-    "id": "skill-creator",
-    "cat": "automacao",
-    "name": "skill-creator",
-    "tagline": "Crie, refine e avalie skills com prompts de teste e comparação de resultados.",
-    "summary": "Orienta a criação e melhoria iterativa de skills a partir de intenção, exemplos e avaliações. Inclui testes com e sem a skill, comparação de desempenho, revisão humana dos resultados e ajuste da descrição para melhorar o acionamento.",
-    "highlights": [
-      "Captura da intenção e redação do SKILL",
-      "Avaliações comparadas com e sem a skill",
-      "Iteração com métricas e revisão humana"
-    ],
-    "tags": [
-      "skills",
-      "avaliação",
-      "automação"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/anthropics/skills --skill skill-creator"
-      }
-    ],
-    "repo": "https://github.com/anthropics/skills",
-    "source": "https://github.com/anthropics/skills/blob/2c5958ecac7cee2b583967a2c4981d0f4a75c579/skills/skill-creator/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "grill-me",
-    "cat": "planejamento",
-    "name": "grill-me",
-    "tagline": "Questione um plano ou uma ideia até esclarecer decisões e dependências.",
-    "summary": "Aciona a skill grilling para entrevistar o usuário e refinar um plano ou uma decisão. O fluxo organiza perguntas em rodadas de decisões que já podem ser tratadas, com respostas recomendadas e confirmação de entendimento.",
-    "highlights": [
-      "Entrevista organizada como árvore de decisões",
-      "Perguntas agrupadas conforme dependências resolvidas",
-      "Recomendações explícitas para cada rodada"
-    ],
-    "tags": [
-      "planejamento",
-      "entrevista",
-      "decisões"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/mattpocock/skills --skill grill-me"
-      }
-    ],
-    "repo": "https://github.com/mattpocock/skills",
-    "source": "https://github.com/mattpocock/skills/blob/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/productivity/grill-me/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "to-spec",
-    "cat": "planejamento",
-    "name": "to-spec",
-    "tagline": "Sintetize o que já foi discutido em uma especificação no rastreador do projeto.",
-    "summary": "Transforma a conversa e o entendimento da base de código em uma especificação, sem iniciar outra entrevista de descoberta. Documenta problema, solução, histórias, decisões de implementação e testes antes de publicar no rastreador configurado.",
-    "highlights": [
-      "Síntese do contexto já discutido",
-      "Definição de histórias e decisões de teste",
-      "Publicação da especificação no rastreador configurado"
-    ],
-    "tags": [
-      "especificação",
-      "requisitos",
-      "planejamento"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/mattpocock/skills --skill to-spec"
-      }
-    ],
-    "repo": "https://github.com/mattpocock/skills",
-    "source": "https://github.com/mattpocock/skills/blob/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/engineering/to-spec/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "to-tickets",
-    "cat": "planejamento",
-    "name": "to-tickets",
-    "tagline": "Divida planos em entregas verticais com critérios e dependências explícitas.",
-    "summary": "Converte planos, especificações ou conversas em tickets que atravessam as camadas necessárias para uma entrega verificável. Declara bloqueios entre tickets e os publica no rastreador configurado ou em arquivos locais.",
-    "highlights": [
-      "Divisão em fatias verticais verificáveis",
-      "Critérios de aceitação e bloqueios por ticket",
-      "Publicação local ou em rastreador com vínculos de bloqueio"
-    ],
-    "tags": [
-      "tickets",
-      "dependências",
-      "planejamento"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/mattpocock/skills --skill to-tickets"
-      }
-    ],
-    "repo": "https://github.com/mattpocock/skills",
-    "source": "https://github.com/mattpocock/skills/blob/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/engineering/to-tickets/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "triage",
-    "cat": "planejamento",
-    "name": "triage",
-    "tagline": "Classifique demandas, valide informações e prepare briefs prontos para agentes.",
-    "summary": "Organiza issues e, quando configurado, PRs externos por papéis de categoria e estado. Orienta verificação, pedidos de informação e redação de briefs que permitam encaminhar o trabalho a agentes ou pessoas.",
-    "highlights": [
-      "Categorias de bug e melhoria",
-      "Estados de triagem e necessidade de informação",
-      "Briefs duráveis para a próxima etapa de execução"
-    ],
-    "tags": [
-      "triagem",
-      "issues",
-      "PRs"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/mattpocock/skills --skill triage"
-      }
-    ],
-    "repo": "https://github.com/mattpocock/skills",
-    "source": "https://github.com/mattpocock/skills/blob/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/engineering/triage/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "handoff",
-    "cat": "planejamento",
-    "name": "handoff",
-    "tagline": "Prepare um documento para outro agente continuar sem repetir artefatos existentes.",
-    "summary": "Condensa a conversa em um documento de transferência adaptado ao foco da próxima sessão. Inclui skills sugeridas, referencia artefatos existentes e remove informações sensíveis antes de salvar no diretório temporário do sistema.",
-    "highlights": [
-      "Resumo focado na próxima sessão",
-      "Referências a planos, issues e outros artefatos",
-      "Sugestão de skills e remoção de dados sensíveis"
-    ],
-    "tags": [
-      "handoff",
-      "contexto",
-      "agentes"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/mattpocock/skills --skill handoff"
-      }
-    ],
-    "repo": "https://github.com/mattpocock/skills",
-    "source": "https://github.com/mattpocock/skills/blob/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/productivity/handoff/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "brainstorming",
-    "cat": "planejamento",
-    "name": "brainstorming",
-    "tagline": "Esclareça objetivos e alternativas antes de aprovar um design e planejar a implementação.",
-    "summary": "Orienta a investigação do que o usuário quer e por quê antes de iniciar trabalho criativo. Explora contexto e alternativas, registra um design proporcional ao escopo e busca aprovação antes de encaminhar o plano.",
-    "highlights": [
-      "Investigação do contexto antes das perguntas",
-      "Comparação de alternativas de solução",
-      "Documento de design e aprovação antes da implementação"
-    ],
-    "tags": [
-      "descoberta",
-      "design",
-      "planejamento"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/obra/superpowers --skill brainstorming"
-      }
-    ],
-    "repo": "https://github.com/obra/superpowers",
-    "source": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "writing-plans",
-    "cat": "planejamento",
-    "name": "writing-plans",
-    "tagline": "Transforme requisitos em tarefas pequenas com arquivos, testes e comandos explícitos.",
-    "summary": "Orienta planos de implementação para alguém que ainda não conhece o código nem as decisões do projeto. Especifica estrutura de arquivos, interfaces, valores e testes em tarefas pequenas, com atenção a TDD e escopo necessário.",
-    "highlights": [
-      "Mapa de arquivos e responsabilidades",
-      "Tarefas pequenas com mudanças explícitas",
-      "Comandos e resultados esperados para os testes"
-    ],
-    "tags": [
-      "planos",
-      "implementação",
-      "TDD"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/obra/superpowers --skill writing-plans"
-      }
-    ],
-    "repo": "https://github.com/obra/superpowers",
-    "source": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-plans/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "executing-plans",
-    "cat": "planejamento",
-    "name": "executing-plans",
-    "tagline": "Execute o plano na sessão atual com testes por tarefa e revisão final da branch.",
-    "summary": "Orienta executar pessoalmente um plano de implementação na sessão atual, sem delegar cada tarefa a um implementador. Mantém registro das decisões, exige evidência de testes por etapa e prevê uma revisão independente da branch ao final.",
-    "highlights": [
-      "Execução direta de cada tarefa do plano",
-      "Registro de decisões e comprovação por testes",
-      "Revisão final com contexto novo"
-    ],
-    "tags": [
-      "execução",
-      "planos",
-      "verificação"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/obra/superpowers --skill executing-plans"
-      }
-    ],
-    "repo": "https://github.com/obra/superpowers",
-    "source": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/executing-plans/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "subagent-driven-development",
-    "cat": "planejamento",
-    "name": "subagent-driven-development",
-    "tagline": "Delegue tarefas a subagentes novos e revise especificação e qualidade a cada entrega.",
-    "summary": "Organiza a execução de planos com um novo subagente implementador para cada tarefa. Requer revisão de aderência à especificação e qualidade por tarefa, seguida de uma revisão ampla da branch.",
-    "highlights": [
-      "Contexto isolado para cada implementador",
-      "Revisão de especificação e qualidade por tarefa",
-      "Revisão abrangente da branch ao final"
-    ],
-    "tags": [
-      "subagentes",
-      "execução",
-      "revisão"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/obra/superpowers --skill subagent-driven-development"
-      }
-    ],
-    "repo": "https://github.com/obra/superpowers",
-    "source": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "hyperframes",
-    "cat": "midia",
-    "name": "hyperframes",
-    "tagline": "Prepare, confira, edite, visualize e renderize projetos com a CLI HyperFrames.",
-    "summary": "Documenta operações da CLI HyperFrames para iniciar projetos, consultar composições e editar a timeline. Inclui verificações de frames e layout, prévia, renderização, compartilhamento, histórico do projeto e recuperação de falhas.",
-    "highlights": [
-      "Inicialização e inspeção de composições",
-      "Edição de timeline e verificações do projeto",
-      "Prévia, renderização e histórico de alterações"
-    ],
-    "tags": [
-      "HyperFrames",
-      "vídeo",
-      "CLI"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/heygen-com/hyperframes --skill hyperframes-cli"
-      }
-    ],
-    "repo": "https://github.com/heygen-com/hyperframes",
-    "source": "https://github.com/heygen-com/hyperframes/blob/92816ed56bde07affff0f6e0a5bce3dd96a96808/skills/hyperframes-cli/SKILL.md",
-    "verified": true,
-    "note": "O id editorial hyperframes foi preservado, mas a fonte e o seletor de instalação são hyperframes-cli, conforme a exceção explícita do catálogo. O repositório também contém uma skill distinta chamada hyperframes; não foram confundidas as duas definições."
-  },
-  {
-    "id": "hyperframes-animation",
-    "cat": "midia",
-    "name": "hyperframes-animation",
-    "tagline": "Registro histórico de regras de movimento, cenas e adaptadores de animação HyperFrames.",
-    "summary": "A versão histórica reúne regras de movimento, blueprints de cenas, transições e orientações para runtimes de animação. O SKILL independente foi retirado da árvore atual, portanto esta entrada descreve a fonte histórica e não confirma sua instalação hoje.",
-    "highlights": [
-      "Regras históricas de movimento e transições",
-      "Blueprints de cenas com múltiplas fases",
-      "Orientação histórica para GSAP e outros runtimes"
-    ],
-    "tags": [
-      "HyperFrames",
-      "animação",
-      "histórico"
-    ],
-    "install": [
-      {
-        "label": "Comando original / disponibilidade atual não confirmada",
-        "cmd": "npx skills add https://github.com/heygen-com/hyperframes --skill hyperframes-animation"
-      }
-    ],
-    "repo": "https://github.com/heygen-com/hyperframes",
-    "source": "https://github.com/heygen-com/hyperframes/blob/207c8a4daf6480d697f203784f1fd422727569e3/skills/hyperframes-animation/SKILL.md",
-    "verified": false,
-    "note": "Fonte histórica confirmada, mas fonte atual da skill independente não confirmada: retirada na mudança de 21 de outubro de 2026. Parte do conhecimento foi incorporada a guias internos do HyperFrames. Slug, repo e comando originais preservados, sem garantia de instalação atual."
-  },
-  {
-    "id": "faceless-explainer",
-    "cat": "midia",
-    "name": "faceless-explainer",
-    "tagline": "Registro histórico de criação de explicativos a partir de textos, notas e briefings.",
-    "summary": "A versão histórica transforma um texto ou tópico em um explicativo sem apresentador, com visuais concebidos para cada cena. A skill independente foi retirada da árvore atual e seu comando preservado não foi validado para a versão presente.",
-    "highlights": [
-      "Planejamento histórico de narrativa didática",
-      "Cenas com tipografia, diagramas e gráficos",
-      "Construção histórica de vídeo quadro a quadro"
-    ],
-    "tags": [
-      "vídeo explicativo",
-      "HyperFrames",
-      "histórico"
-    ],
-    "install": [
-      {
-        "label": "Comando original / disponibilidade atual não confirmada",
-        "cmd": "npx skills add https://github.com/heygen-com/hyperframes --skill faceless-explainer"
-      }
-    ],
-    "repo": "https://github.com/heygen-com/hyperframes",
-    "source": "https://github.com/heygen-com/hyperframes/blob/207c8a4daf6480d697f203784f1fd422727569e3/skills/faceless-explainer/SKILL.md",
-    "verified": false,
-    "note": "Fonte histórica confirmada, mas fonte atual da skill independente não confirmada: retirada na mudança de 21 de outubro de 2026. Slug, repo e comando do catálogo preservados; não foi substituída por outro fluxo."
-  },
-  {
-    "id": "embedded-captions",
-    "cat": "midia",
-    "name": "embedded-captions",
-    "tagline": "Registro histórico de legendas para vídeo de uma pessoa, inclusive atrás do sujeito.",
-    "summary": "A versão histórica orienta adicionar legendas a um vídeo existente de uma pessoa, com opções convencionais ou integradas atrás do sujeito. A skill independente foi retirada da árvore atual, então sua disponibilidade de instalação não está confirmada.",
-    "highlights": [
-      "Transcrição e separação histórica do sujeito",
-      "Opções históricas de legendas convencionais e cinematográficas",
-      "Composição de tipografia atrás da pessoa"
-    ],
-    "tags": [
-      "legendas",
-      "composição",
-      "histórico"
-    ],
-    "install": [
-      {
-        "label": "Comando original / disponibilidade atual não confirmada",
-        "cmd": "npx skills add https://github.com/heygen-com/hyperframes --skill embedded-captions"
-      }
-    ],
-    "repo": "https://github.com/heygen-com/hyperframes",
-    "source": "https://github.com/heygen-com/hyperframes/blob/207c8a4daf6480d697f203784f1fd422727569e3/skills/embedded-captions/SKILL.md",
-    "verified": false,
-    "note": "Fonte histórica confirmada, mas fonte atual da skill independente não confirmada: retirada na mudança de 21 de outubro de 2026. Slug, repo e comando do catálogo preservados; os recursos descritos são os do arquivo histórico."
-  },
-  {
-    "id": "ai-image-generation",
-    "cat": "midia",
-    "name": "ai-image-generation",
-    "tagline": "Escolha modelos e gere ou edite imagens pela CLI RunComfy.",
-    "summary": "Orienta gerar e editar imagens na RunComfy, selecionando modelos conforme a intenção do pedido. Reúne padrões documentados de prompt e exemplos de invocação para geração por texto ou transformação de imagens existentes.",
-    "highlights": [
-      "Seleção de modelo conforme o objetivo visual",
-      "Rotas de texto para imagem e edição de imagem",
-      "Exemplos de prompts e comandos RunComfy"
-    ],
-    "tags": [
-      "IA generativa",
-      "imagens",
-      "RunComfy"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/prime-skills/runcomfy-agent-skills --skill ai-image-generation"
-      }
-    ],
-    "repo": "https://github.com/prime-skills/runcomfy-agent-skills",
-    "source": "https://github.com/prime-skills/runcomfy-agent-skills/blob/fca19ae084c2ae4667f5c8affbb99da5103d5832/ai-image-generation/SKILL.md",
-    "verified": true,
-    "note": "Repo e comando preservam prime-skills/runcomfy-agent-skills. O texto interno de instalação menciona agentspace-so/runcomfy-agent-skills; essa divergência documental não foi aplicada silenciosamente. O uso depende de autenticação na RunComfy."
-  },
-  {
-    "id": "ai-video-generation",
-    "cat": "midia",
-    "name": "ai-video-generation",
-    "tagline": "Selecione modelos RunComfy para gerar vídeos de texto, imagens ou extensão de clipes.",
-    "summary": "Orienta gerar vídeos pela CLI RunComfy com seleção de modelo de acordo com o resultado desejado. Documenta rotas de texto para vídeo, imagem para vídeo e extensão de clipes nos modelos que oferecem esse recurso.",
-    "highlights": [
-      "Seleção de modelos por tipo de resultado",
-      "Rotas de texto e imagem para vídeo",
-      "Exemplos documentados para extensão de clipes"
-    ],
-    "tags": [
-      "IA generativa",
-      "vídeo",
-      "RunComfy"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/prime-skills/runcomfy-agent-skills --skill ai-video-generation"
-      }
-    ],
-    "repo": "https://github.com/prime-skills/runcomfy-agent-skills",
-    "source": "https://github.com/prime-skills/runcomfy-agent-skills/blob/fca19ae084c2ae4667f5c8affbb99da5103d5832/ai-video-generation/SKILL.md",
-    "verified": true,
-    "note": "Repo e comando preservam prime-skills/runcomfy-agent-skills. O texto interno de instalação menciona agentspace-so/runcomfy-agent-skills; essa divergência documental não foi aplicada silenciosamente. O uso depende de autenticação na RunComfy."
-  },
-  {
-    "id": "remotion-best-practices",
-    "cat": "midia",
-    "name": "remotion-best-practices",
-    "tagline": "Encontre o guia Remotion adequado para criação, markup, mídia, legendas e renderização.",
-    "summary": "A versão atual funciona como roteador para as skills especializadas de Remotion. Encaminha criação de vídeos, markup React, mídia, interatividade, mapas, legendas, renderização e consulta de documentação para os guias correspondentes.",
-    "highlights": [
-      "Encaminhamento para criação de projetos e composições",
-      "Guias de markup, mídia e interatividade",
-      "Rotas para legendas, renderização e documentação"
-    ],
-    "tags": [
-      "Remotion",
-      "React",
-      "vídeo"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/remotion-dev/skills --skill remotion-best-practices"
-      }
-    ],
-    "repo": "https://github.com/remotion-dev/skills",
-    "source": "https://github.com/remotion-dev/skills/blob/7e541aa4d7361dfaca0780a565a47307eb7bdfbb/skills/remotion-best-practices/SKILL.md",
-    "verified": true,
-    "note": "O SKILL atual se define como roteador para outras skills Remotion; a descrição reflete essa versão, em vez de atribuir uma lista antiga de regras a este arquivo."
-  },
-  {
-    "id": "seo-audit",
-    "cat": "marketing",
-    "name": "seo-audit",
-    "tagline": "Diagnostique rastreamento, indexação, conteúdo e problemas técnicos de SEO.",
-    "summary": "Orienta auditorias e diagnósticos de SEO conforme o site, seus objetivos e sintomas. Abrange rastreamento, indexação, desempenho, elementos on-page e internacionalização, com recomendações priorizadas e limites explícitos para detectar schema.",
-    "highlights": [
-      "Auditoria de rastreamento e indexação",
-      "Revisão de títulos, conteúdo e links internos",
-      "Análise técnica e de Core Web Vitals"
-    ],
-    "tags": [
-      "SEO",
-      "auditoria",
-      "busca orgânica"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/coreyhaines31/marketingskills --skill seo-audit"
-      }
-    ],
-    "repo": "https://github.com/coreyhaines31/marketingskills",
-    "source": "https://github.com/coreyhaines31/marketingskills/blob/1f837447b20bb6f0e72d87b80ece1c221c362c7d/skills/seo-audit/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "copywriting",
-    "cat": "marketing",
-    "name": "copywriting",
-    "tagline": "Escreva ou revise páginas com mensagem clara, prova verificável e chamada para ação.",
-    "summary": "Orienta a redação ou revisão de páginas de marketing a partir do público, da oferta e do contexto disponível. Distingue briefing inicial de edição pontual e exige suporte para promessas, preservando escolhas válidas de voz e mensagem.",
-    "highlights": [
-      "Diagnóstico do tipo de pedido antes de reescrever",
-      "Estrutura de página, títulos e chamadas para ação",
-      "Promessas apoiadas em evidências disponíveis"
-    ],
-    "tags": [
-      "copywriting",
-      "conversão",
-      "mensagem"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/coreyhaines31/marketingskills --skill copywriting"
-      }
-    ],
-    "repo": "https://github.com/coreyhaines31/marketingskills",
-    "source": "https://github.com/coreyhaines31/marketingskills/blob/1f837447b20bb6f0e72d87b80ece1c221c362c7d/skills/copywriting/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "content-strategy",
-    "cat": "marketing",
-    "name": "content-strategy",
-    "tagline": "Priorize temas, clusters e calendário editorial ligados a clientes e objetivos de negócio.",
-    "summary": "Orienta planejar conteúdo a partir de clientes, contexto de negócio, recursos e oportunidades de busca. Define pilares, clusters e prioridades para organizar peças e calendários que tenham relação com os objetivos comerciais.",
-    "highlights": [
-      "Pilares e clusters de assuntos",
-      "Pesquisa por etapa da jornada de compra",
-      "Priorização de ideias e calendário editorial"
-    ],
-    "tags": [
-      "conteúdo",
-      "estratégia",
-      "planejamento editorial"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/coreyhaines31/marketingskills --skill content-strategy"
-      }
-    ],
-    "repo": "https://github.com/coreyhaines31/marketingskills",
-    "source": "https://github.com/coreyhaines31/marketingskills/blob/1f837447b20bb6f0e72d87b80ece1c221c362c7d/skills/content-strategy/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "marketing-psychology",
-    "cat": "marketing",
-    "name": "marketing-psychology",
-    "tagline": "Use modelos mentais para entender decisões de compra e avaliar persuasão ética.",
-    "summary": "Aplica princípios psicológicos e modelos mentais à compreensão do comportamento de compradores. Explica mecanismos como ancoragem, prova social e aversão à perda, relacionando cada aplicação ao produto e ao uso ético.",
-    "highlights": [
-      "Explicação de vieses e modelos mentais",
-      "Aplicações contextualizadas ao produto e ao público",
-      "Avaliação ética de técnicas de persuasão"
-    ],
-    "tags": [
-      "psicologia",
-      "marketing",
-      "persuasão ética"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/coreyhaines31/marketingskills --skill marketing-psychology"
-      }
-    ],
-    "repo": "https://github.com/coreyhaines31/marketingskills",
-    "source": "https://github.com/coreyhaines31/marketingskills/blob/1f837447b20bb6f0e72d87b80ece1c221c362c7d/skills/marketing-psychology/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "azure-diagnostics",
-    "cat": "infra",
-    "name": "azure-diagnostics",
-    "tagline": "Investigue falhas de produção com evidências, logs, métricas e saúde dos recursos.",
-    "summary": "Orienta triagem e diagnóstico de problemas de produção em serviços Azure. Usa evidências fornecidas ou ferramentas como AppLens e Azure Monitor para encaminhar a investigação por serviço, inclusive sem acesso ao ambiente ao vivo.",
-    "highlights": [
-      "Roteamento de diagnóstico por serviço Azure",
-      "Análise de logs, métricas e integridade de recursos",
-      "Triagem baseada só em evidências quando necessário"
-    ],
-    "tags": [
-      "Azure",
-      "diagnóstico",
-      "observabilidade"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/microsoft/azure-skills --skill azure-diagnostics"
-      }
-    ],
-    "repo": "https://github.com/microsoft/azure-skills",
-    "source": "https://github.com/microsoft/azure-skills/blob/968f7bfaa01672e782dae2c6bab4fb9505ae047a/skills/azure-diagnostics/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "azure-compute",
-    "cat": "infra",
-    "name": "azure-compute",
-    "tagline": "Escolha e provisione VMs e VMSS pelo fluxo adequado à necessidade.",
-    "summary": "Roteia pedidos de máquinas virtuais e conjuntos de escala do Azure para fluxos especializados. Distingue recomendação e preço, criação de infraestrutura, reserva de capacidade e gerenciamento de máquinas.",
-    "highlights": [
-      "Recomendação e comparação de VMs e VMSS",
-      "Fluxo de criação de infraestrutura de máquinas",
-      "Reservas de capacidade e gerenciamento de máquinas"
-    ],
-    "tags": [
-      "Azure",
-      "VMs",
-      "computação"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/microsoft/azure-skills --skill azure-compute"
-      }
-    ],
-    "repo": "https://github.com/microsoft/azure-skills",
-    "source": "https://github.com/microsoft/azure-skills/blob/968f7bfaa01672e782dae2c6bab4fb9505ae047a/skills/azure-compute/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "azure-cost-optimization",
-    "cat": "infra",
-    "name": "azure-cost-optimization",
-    "tagline": "Registro histórico de análise de gastos, recursos ociosos e dimensionamento Azure.",
-    "summary": "A versão histórica analisa uso e gastos de assinaturas Azure para identificar oportunidades de economia. O SKILL com esse slug foi retirado da árvore atual e o catálogo não o substitui por outra skill de custos.",
-    "highlights": [
-      "Análise histórica de gastos e uso real",
-      "Identificação histórica de recursos órfãos",
-      "Recomendações históricas de dimensionamento"
-    ],
-    "tags": [
-      "Azure",
-      "custos",
-      "histórico"
-    ],
-    "install": [
-      {
-        "label": "Comando original / disponibilidade atual não confirmada",
-        "cmd": "npx skills add https://github.com/microsoft/azure-skills --skill azure-cost-optimization"
-      }
-    ],
-    "repo": "https://github.com/microsoft/azure-skills",
-    "source": "https://github.com/microsoft/azure-skills/blob/cd39a7cddcf19bc1fb05e835cb826cf426ee228e/skills/azure-cost-optimization/SKILL.md",
-    "verified": false,
-    "note": "Fonte histórica confirmada, mas fonte atual com esse slug não confirmada: arquivo retirado em 2 de abril de 2026. Há outros caminhos de custos no repositório atual, mas nenhum foi usado para substituir o id, o repo ou o comando do catálogo."
-  },
-  {
-    "id": "cloudflare",
-    "cat": "infra",
-    "name": "cloudflare",
-    "tagline": "Escolha produtos Cloudflare e encaminhe arquitetura, implementação e erros HTTP.",
-    "summary": "Ajuda a identificar produtos Cloudflare adequados para aplicações, APIs, agentes, armazenamento, rede e segurança. Encaminha para documentação ou skills específicas e orienta a distinguir falhas de configuração Cloudflare de problemas na origem.",
-    "highlights": [
-      "Seleção de produtos a partir da necessidade",
-      "Roteamento para skills e documentação específicas",
-      "Triagem de páginas de erro e respostas HTTP Cloudflare"
-    ],
-    "tags": [
-      "Cloudflare",
-      "arquitetura",
-      "diagnóstico"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/cloudflare/skills --skill cloudflare"
-      }
-    ],
-    "repo": "https://github.com/cloudflare/skills",
-    "source": "https://github.com/cloudflare/skills/blob/cbf893b954222276bf1af57e5f23379231e0efb9/skills/cloudflare/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "security-and-hardening",
-    "cat": "infra",
-    "name": "security-and-hardening",
-    "tagline": "Modele ameaças e endureça entradas, sessões, integrações e dependências.",
-    "summary": "Orienta práticas de segurança para código que lida com dados não confiáveis, autenticação e integrações externas. Parte de um modelo de ameaças e aborda injeção, controle de acesso, segredos, uploads, SSRF, dependências e privacidade.",
-    "highlights": [
-      "Mapeamento de fronteiras de confiança e ameaças",
-      "Controles de entrada, autenticação e autorização",
-      "Revisão de segredos, dependências e integrações"
-    ],
-    "tags": [
-      "segurança",
-      "hardening",
-      "ameaças"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/addyosmani/agent-skills --skill security-and-hardening"
-      }
-    ],
-    "repo": "https://github.com/addyosmani/agent-skills",
-    "source": "https://github.com/addyosmani/agent-skills/blob/301b02b12bff98e4688e6984af6556802322bbde/skills/security-and-hardening/SKILL.md",
-    "verified": true
-  },
-  {
-    "id": "firebase-security-rules-auditor",
-    "cat": "infra",
-    "name": "firebase-security-rules-auditor",
-    "tagline": "Procure bypass de autorização e validação em regras Firestore e Cloud Storage.",
-    "summary": "Audita regras de segurança Firebase para identificar vulnerabilidades e inconsistências de autorização. Verifica diferenças entre criação e atualização, origem da autoridade, propriedade, tipos e limites contra abuso de recursos.",
-    "highlights": [
-      "Comparação das regras de criação e atualização",
-      "Verificação de autoridade, papéis e propriedade",
-      "Validação de tipos e limites de tamanho"
-    ],
-    "tags": [
-      "Firebase",
-      "regras de segurança",
-      "auditoria"
-    ],
-    "install": [
-      {
-        "label": "Adicionar a skill",
-        "cmd": "npx skills add https://github.com/firebase/agent-skills --skill firebase-security-rules-auditor"
-      }
-    ],
-    "repo": "https://github.com/firebase/agent-skills",
-    "source": "https://github.com/firebase/agent-skills/blob/99954a30898bb5ddc8152ee10e124dc3b4106bf7/skills/firebase-security-rules-auditor/SKILL.md",
-    "verified": true
-  }
-];
-const mcps = [
-  {id:'github',name:'GitHub',owner:'GitHub · oficial',tagline:'Repositórios, issues e pull requests no contexto do seu agente.',summary:'O servidor oficial do GitHub expõe ferramentas para trabalhar com repositórios e colaborar em código. O acesso depende da autenticação e das permissões da conta.',highlights:['Consultar arquivos, commits e informações de repositórios.','Pesquisar e gerenciar issues e pull requests.','Acessar ferramentas conforme os escopos autorizados.'],tags:['repositórios','colaboração','código'],install:[{label:'Adicionar ao Claude Code',cmd:'claude mcp add --transport http github https://api.githubcopilot.com/mcp/'}],link:'https://github.com/github/github-mcp-server',note:'Este é o comando de cadastro solicitado. A documentação atual descreve autenticação por token e diferenças entre versões do Claude Code. O cadastro sem autenticação não garante acesso: siga o guia oficial para concluir a conexão.'},
-  {id:'context7',name:'Context7',owner:'Upstash',tagline:'Documentação de bibliotecas para apoiar respostas sobre código.',summary:'O Context7 fornece documentação e exemplos de bibliotecas ao agente por meio de ferramentas MCP. A disponibilidade de versões e os limites de uso dependem do serviço.',highlights:['Identificar a biblioteca relevante para uma consulta.','Buscar trechos da documentação e exemplos de uso.','Consultar contexto de versões quando disponível.'],tags:['documentação','bibliotecas','pesquisa'],install:[{label:'Adicionar ao Claude Code',cmd:'claude mcp add context7 -- npx -y @upstash/context7-mcp'}],link:'https://github.com/upstash/context7',note:'Uma chave de API pode ser necessária para ampliar limites ou acessar recursos específicos. Confira os requisitos de Node.js e autenticação na documentação.'},
-  {id:'playwright',name:'Playwright',owner:'Microsoft',tagline:'Navegue e interaja com páginas usando ferramentas do Playwright.',summary:'O Playwright MCP permite que o agente controle um navegador e inspecione páginas por sua estrutura de acessibilidade. É útil para explorar interfaces e automatizar interações em aplicações web.',highlights:['Abrir páginas e consultar sua estrutura acessível.','Clicar, preencher campos e navegar entre telas.','Capturar evidências e apoiar verificações de interfaces.'],tags:['navegador','automação','testes'],install:[{label:'Adicionar ao Claude Code',cmd:'claude mcp add playwright -- npx @playwright/mcp@latest'}],link:'https://github.com/microsoft/playwright-mcp',note:'Confira os requisitos de Node.js e do navegador. A automação pode alterar páginas e serviços: revise ações com efeitos externos.'},
-  {id:'chrome-devtools',name:'Chrome DevTools',owner:'Google',tagline:'Inspecione o Chrome para investigar falhas e desempenho.',summary:'O Chrome DevTools MCP conecta o agente a um navegador Chrome para depuração, inspeção e análise de desempenho. As ferramentas disponíveis dependem da versão do servidor e do navegador.',highlights:['Inspecionar páginas, mensagens de console e requisições.','Investigar carregamento e desempenho com ferramentas do DevTools.','Automatizar interações e capturar o estado da página.'],tags:['depuração','performance','Chrome'],install:[{label:'Adicionar ao Claude Code',cmd:'claude mcp add chrome-devtools -- npx chrome-devtools-mcp@latest'}],link:'https://github.com/ChromeDevTools/chrome-devtools-mcp',note:'Requer uma versão compatível do Chrome e Node.js LTS. O servidor pode coletar métricas de uso; confira a política e as opções de desativação na documentação antes de instalar.'},
-  {id:'figma',name:'Figma',owner:'Figma · oficial',tagline:'Traga o contexto dos arquivos de design para a implementação.',summary:'O servidor remoto do Figma disponibiliza contexto de design para clientes MCP compatíveis. O acesso a arquivos e ferramentas depende da sua conta, do plano e das permissões concedidas.',highlights:['Consultar contexto de componentes e elementos de design.','Obter referências visuais para orientar a implementação.','Conectar o agente aos arquivos permitidos na sua conta.'],tags:['design','componentes','interface'],install:[{label:'Adicionar ao Claude Code',cmd:'claude mcp add --transport http figma https://mcp.figma.com/mcp'}],link:'https://www.figma.com/developers/mcp',note:'Depois de adicionar o servidor, abra /mcp no Claude Code e autentique a conta Figma. Confira a compatibilidade do cliente e os limites do seu plano.'}
-];
-// Exemplos de harnesses; não representam compatibilidade universal.
-const harnesses = ['Claude Code','Cursor','Codex','GitHub Copilot','Gemini CLI','OpenCode','Windsurf','Cline'];
-const $ = (selector,root=document) => root.querySelector(selector);
-const $$ = (selector,root=document) => [...root.querySelectorAll(selector)];
-const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-const icon = name => `<iconify-icon icon="lucide:${escapeHTML(name)}" aria-hidden="true"></iconify-icon>`;
-const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const categoryById = id => categories.find(category => category.id === id);
-const categoryCount = id => skills.filter(skill => skill.cat === id).length;
-const state = {category:'all',query:'',tab:'skills'};
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-let paused = false;
-const motionOff = () => reducedMotion.matches || paused;
-let revealObserver;
-if ('IntersectionObserver' in window) {
-  revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  },{threshold:.06,rootMargin:'0px 0px 25px 0px'});
-}
-function observeReveals(root=document) {
-  $$('.reveal',root).forEach(element => {
-    if (!revealObserver || motionOff()) element.classList.add('visible');
-    else revealObserver.observe(element);
-  });
-}
-function renderCategories() {
-  const all = [{id:'all',name:'Todas',icon:'layout-grid'},...categories];
-  $('#category-chips').innerHTML = all.map(category => `<button class="chip" type="button" data-category="${category.id}" aria-pressed="${state.category === category.id}">${icon(category.icon)}${escapeHTML(category.name)}<span class="chip-count">${category.id === 'all' ? skills.length : categoryCount(category.id)}</span></button>`).join('');
-  $('#category-select').innerHTML = all.map(category => `<option value="${category.id}">${escapeHTML(category.name)} (${category.id === 'all' ? skills.length : categoryCount(category.id)})</option>`).join('');
-}
-function cardHTML(item,type,index) {
-  const category = type === 'skill' ? categoryById(item.cat) : {name:item.owner,icon:'plug'};
-  const status = type === 'skill' && !item.verified ? `<span class="card-status">${icon(item.repo ? 'history' : 'circle-help')}${item.repo ? 'Fonte histórica' : 'Origem a confirmar'}</span>` : '';
-  return `<button class="catalog-card reveal" type="button" data-detail="${escapeHTML(item.id)}" data-type="${type}" aria-label="Ver detalhes de ${escapeHTML(item.name)}" style="--delay:${Math.min(index % 3,2)*65}ms"><span class="card-head"><span class="category-pill">${icon(category.icon)}${escapeHTML(category.name)}</span>${icon('arrow-up-right').replace('<iconify-icon ','<iconify-icon class="card-arrow" ')}</span><span class="card-title">${escapeHTML(item.name)}</span><span class="card-tagline">${escapeHTML(item.tagline)}</span><span class="tags">${item.tags.map(tag => `<span class="tag">${escapeHTML(tag)}</span>`).join('')}</span>${status}</button>`;
-}
-function renderSkills() {
-  const query = normalize(state.query.trim());
-  const filtered = skills.filter(skill => (state.category === 'all' || skill.cat === state.category) && normalize([skill.id,skill.name,skill.tagline,skill.summary,...skill.tags].join(' ')).includes(query));
-  $('#results-count').textContent = `${filtered.length} de ${skills.length} skills exibidas`;
-  const target = $('#skills-grid');
-  // Desconectar os cards antigos evita observar nós removidos a cada busca.
-  if (revealObserver) $$('.reveal',target).forEach(card => revealObserver.unobserve(card));
-  if (!filtered.length) {
-    target.innerHTML = `<div class="empty-state">${icon('search-x')}<h3>Nenhuma skill por aqui.</h3><p>Tente outra palavra ou explore todas as categorias.</p><button class="btn btn-secondary" id="clear-filters" type="button">Limpar filtros ${icon('rotate-ccw')}</button></div>`;
-    return;
-  }
-  target.innerHTML = categories.map(category => {
-    const group = filtered.filter(skill => skill.cat === category.id);
-    if (!group.length) return '';
-    return `<section class="catalog-group" aria-labelledby="group-${category.id}"><div class="group-title">${icon(category.icon)}<h3 id="group-${category.id}">${escapeHTML(category.name)}</h3><span class="count">${group.length.toString().padStart(2,'0')}</span></div><div class="card-grid">${group.map((skill,index) => cardHTML(skill,'skill',index)).join('')}</div></section>`;
-  }).join('');
-  observeReveals(target);
-}
-function setCategory(id) {
-  state.category = id;
-  $$('#category-chips button').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.category === id)));
-  $('#category-select').value = id;
-  renderSkills();
-}
-function setTab(id,focus=false) {
-  state.tab = id;
-  ['skills','mcps'].forEach(tab => {
-    const active = tab === id;
-    $(`#tab-${tab}`).setAttribute('aria-selected',String(active));
-    $(`#tab-${tab}`).tabIndex = active ? 0 : -1;
-    $(`#panel-${tab}`).hidden = !active;
-  });
-  if (focus) $(`#tab-${id}`).focus();
-  observeReveals($(`#panel-${id}`));
-}
-renderCategories();
-const historicalCount = skills.filter(skill => !skill.verified && skill.repo).length;
-const pendingCount = skills.filter(skill => !skill.repo).length;
-$('#catalog-notice').textContent = `${skills.filter(skill => skill.verified).length} definições atuais, ${historicalCount} registros históricos e ${pendingCount} origem a confirmar. Confira a disponibilidade e os requisitos nos detalhes.`;
-renderSkills();
-$('#skills-count').textContent = skills.length;
-$('#mcps-count').textContent = mcps.length;
-$('#mcps-grid').innerHTML = mcps.map((item,index) => cardHTML(item,'mcp',index)).join('');
-$('#mcp-results').textContent = `${mcps.length} servidores MCP`;
-const harnessContent = harnesses.map(name => `<span>${escapeHTML(name)}</span>`).join('');
-$('#harness-track').innerHTML = `<div>${harnessContent}</div><div aria-hidden="true">${harnessContent}</div>`;
-$('#category-chips').addEventListener('click',event => {
-  const chip = event.target.closest('[data-category]');
-  if (chip) setCategory(chip.dataset.category);
-});
-$('#category-select').addEventListener('change',event => setCategory(event.target.value));
-$('#search').addEventListener('input',event => {state.query = event.target.value;renderSkills();});
-$('#skills-grid').addEventListener('click',event => {
-  if (event.target.closest('#clear-filters')) {
-    state.query = '';$('#search').value = '';setCategory('all');$('#search').focus();
-  }
-});
-$('.tab-list').addEventListener('click',event => {
-  const tab = event.target.closest('[role="tab"]');
-  if (tab) setTab(tab.id.replace('tab-',''));
-});
-$('.tab-list').addEventListener('keydown',event => {
-  if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
-  event.preventDefault();
-  setTab(event.key === 'Home' ? 'skills' : event.key === 'End' ? 'mcps' : state.tab === 'skills' ? 'mcps' : 'skills',true);
-});
-document.addEventListener('keydown',event => {
-  if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || dialog.open) return;
-  if (event.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
-  event.preventDefault();setTab('skills');$('#search').focus();
-});
-const dialog = $('#detail-dialog');
-let returnHash = '#biblioteca';
-let detailOpener = null;
-let currentItem = null;
-let modalSession = 0;
-function renderCommands(item) {
-  if (!item.install?.length) return '<p>Comando de instalação em breve</p>';
-  return item.install.map((step,index) => `<div class="command-label">${item.install.length > 1 ? `${String(index+1).padStart(2,'0')} / ` : ''}${escapeHTML(step.label)}</div><div class="command-block"><code>${escapeHTML(step.cmd)}</code><button type="button" class="copy-btn" data-copy="${index}" aria-label="Copiar comando${item.install.length > 1 ? ` do passo ${index+1}` : ''}">${icon('copy')}<span>Copiar</span></button></div>`).join('');
-}
-function openDetail(item,type,updateHash=true,opener=null) {
-  const wasOpen = dialog.open;
-  modalSession++;
-  $('#copy-announcer').textContent = '';
-  if (!wasOpen) {
-    detailOpener = opener || document.activeElement;
-    if (!/^#(skill|mcp)=/.test(location.hash)) returnHash = location.hash || '#biblioteca';
-  }
-  currentItem = item;
-  const category = type === 'skill' ? categoryById(item.cat) : {name:item.owner,icon:'plug'};
-  $('#detail-pill').innerHTML = `${icon(category.icon)}${escapeHTML(category.name)}`;
-  const source = type === 'skill' ? item.repo : item.link;
-  const linkLabel = type === 'skill' ? 'Ver repositório de origem' : 'Ver documentação oficial';
-  $('#modal-content').innerHTML = `<h2 id="detail-title">${escapeHTML(item.name)}</h2><p class="modal-tagline" id="detail-tagline">${escapeHTML(item.tagline)}</p>${Number.isFinite(item.installs) ? `<p class="modal-install-count">${item.installs.toLocaleString('pt-BR')} instalações no skills.sh</p>` : ''}<section class="modal-section"><h3>${type === 'skill' ? 'Sobre a skill' : 'Sobre o servidor'}</h3><p>${escapeHTML(item.summary)}</p></section><section class="modal-section"><h3>${type === 'skill' ? 'O que ela faz' : 'O que permite'}</h3><ul class="highlights">${item.highlights.map(text => `<li>${icon('check')}${escapeHTML(text)}</li>`).join('')}</ul></section><section class="modal-section"><h3>Instalação${type === 'mcp' ? ' / Claude Code' : ''}</h3>${renderCommands(item)}${item.note ? `<p class="modal-note">${escapeHTML(item.note)}</p>` : ''}${type === 'mcp' ? '<p class="modal-note">Os comandos podem mudar. Confira a documentação oficial antes de instalar.</p>' : '<p class="modal-note">Revise o código e as permissões antes de instalar. A compatibilidade e os requisitos variam por skill.</p>'}</section><section class="modal-section"><h3>Tags</h3><div class="tags">${item.tags.map(tag => `<span class="tag">${escapeHTML(tag)}</span>`).join('')}</div></section>${source ? `<a class="source-link" href="${escapeHTML(source)}" target="_blank" rel="noopener noreferrer">${linkLabel} ${icon('arrow-up-right')}<span class="sr-only">(abre em nova aba)</span></a>` : '<p class="modal-note">Repositório de origem a confirmar. Nenhum comando foi atribuído a esta skill.</p>'}`;
-  if (!wasOpen) {dialog.showModal();document.body.classList.add('modal-open');}
-  dialog.scrollTop = 0;
-  $('#modal-close').focus({preventScroll:true});
-  if (updateHash) history.pushState(null,'',`#${type}=${encodeURIComponent(item.id)}`);
-}
-function closeDetail() {if (dialog.open) dialog.close();}
-$('#modal-close').addEventListener('click',closeDetail);
-// Alguns navegadores incluem a interface do browser no ciclo nativo de Tab.
-// O ciclo explícito mantém a navegação pelos controles do conteúdo modal.
-dialog.addEventListener('keydown',event => {
-  if (event.key !== 'Tab') return;
-  const controls = $$('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]',dialog).filter(element => element.getClientRects().length > 0);
-  const first = controls[0], last = controls[controls.length-1];
-  if (!first) {event.preventDefault();return;}
-  if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {event.preventDefault();last.focus();}
-  else if (!event.shiftKey && document.activeElement === last) {event.preventDefault();first.focus();}
-});
-dialog.addEventListener('close',() => {
-  if (dialog.open) return; // Um close enfileirado não pertence ao modal reaberto.
-  modalSession++;
-  document.body.classList.remove('modal-open');
-  if (/^#(skill|mcp)=/.test(location.hash)) history.replaceState(null,'',returnHash);
-  if (detailOpener?.isConnected) detailOpener.focus({preventScroll:true});
-  currentItem = null;
-});
-let backdropPointer = false;
-dialog.addEventListener('pointerdown',event => {backdropPointer = event.target === dialog && outsideDialog(event);});
-dialog.addEventListener('click',event => {if (backdropPointer && event.target === dialog && outsideDialog(event)) closeDetail();backdropPointer = false;});
-function outsideDialog(event) {const rect = dialog.getBoundingClientRect();return event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;}
-document.addEventListener('click',event => {
-  const card = event.target.closest('[data-detail]');
-  if (!card) return;
-  const type = card.dataset.type;
-  const item = (type === 'skill' ? skills : mcps).find(item => item.id === card.dataset.detail);
-  if (item) openDetail(item,type,true,card);
-});
-async function copyText(text,isCurrent) {
-  if (!isCurrent()) return;
-  try {
-    if (navigator.clipboard && window.isSecureContext) {await navigator.clipboard.writeText(text);return;}
-  } catch (_) { /* Tenta a cópia local se a permissão da API foi negada. */ }
-  if (!isCurrent()) return;
-  const field = document.createElement('textarea');field.value = text;field.setAttribute('aria-label','Comando para copiar');
-  field.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0';
-  // O campo deve ficar dentro do dialog, pois o restante do documento está inerte.
-  try {
-    dialog.append(field);field.focus();field.select();
-    if (!document.execCommand('copy')) throw new Error('Cópia indisponível');
-  } finally {field.remove();}
-}
-$('#modal-content').addEventListener('click',async event => {
-  const button = event.target.closest('[data-copy]');
-  if (!button || !currentItem) return;
-  const command = currentItem.install[Number(button.dataset.copy)]?.cmd;
-  if (!command) return;
-  const session = modalSession;
-  const isCurrent = () => dialog.open && modalSession === session && button.isConnected && dialog.contains(button);
-  const stepLabel = currentItem.install.length > 1 ? ` do passo ${Number(button.dataset.copy)+1}` : '';
-  button.disabled = true;
-  $('#copy-announcer').textContent = '';
-  try {
-    await copyText(command,isCurrent);
-    if (!isCurrent()) return;
-    button.innerHTML = `${icon('check')}<span>Copiado ✓</span>`;
-    button.setAttribute('aria-label',`Comando copiado${stepLabel}`);
-    $('#copy-announcer').textContent = 'Comando copiado para a área de transferência.';
-  } catch (_) {
-    if (!isCurrent()) return;
-    button.innerHTML = `${icon('copy')}<span>Tentar novamente</span>`;
-    button.setAttribute('aria-label',`Falha ao copiar comando${stepLabel}. Tentar novamente`);
-    $('#copy-announcer').textContent = 'Não foi possível copiar. Selecione o comando e copie manualmente.';
-  } finally {if (isCurrent()) {button.disabled = false;button.focus({preventScroll:true});}}
-});
-function routeHash() {
-  const match = location.hash.match(/^#(skill|mcp)=(.*)$/);
-  if (!match) {closeDetail();return;}
-  let id;try {id = decodeURIComponent(match[2]);} catch (_) {return;}
-  const item = (match[1] === 'skill' ? skills : mcps).find(item => item.id === id);
-  if (item) {setTab(match[1] === 'skill' ? 'skills' : 'mcps');openDetail(item,match[1],false);}
-  else {closeDetail();$('#announcer').textContent = 'Este recurso não foi encontrado no catálogo.';}
-}
-window.addEventListener('hashchange',routeHash);
-window.addEventListener('popstate',routeHash);
-routeHash();
-observeReveals();
-// A seção corrente é determinada pela interseção sob o cabeçalho fixo.
-if ('IntersectionObserver' in window) {
-  let sectionObserver;
-  const setupSectionObserver = () => {
-    sectionObserver?.disconnect();
-    const headerHeight = Math.ceil($('#header').getBoundingClientRect().height);
-    sectionObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        $$('.nav [data-section]').forEach(link => {
-          if (link.dataset.section === entry.target.id) link.setAttribute('aria-current','location');
-          else link.removeAttribute('aria-current');
-        });
-      });
-    },{rootMargin:`-${headerHeight}px 0px -55% 0px`,threshold:0});
-    $$('main > section').forEach(section => sectionObserver.observe(section));
-  };
-  setupSectionObserver();
-  let resizeTimer;window.addEventListener('resize',() => {clearTimeout(resizeTimer);resizeTimer = setTimeout(setupSectionObserver,150);});
-}
-const updateHeader = () => $('#header').classList.toggle('scrolled',window.scrollY > 16);
-window.addEventListener('scroll',updateHeader,{passive:true});updateHeader();
-document.getElementById('year').textContent = new Date().getFullYear();
-// Todos os efeitos JavaScript compartilham um ciclo cancelável.
-const canvas = $('#particles');
-const ctx = canvas.getContext('2d');
-const glow = $('#cursor-glow');
-const pointer = {x:-1000,y:-1000,sx:-1000,sy:-1000};
-let particles = [], width = 0,height = 0,raf = 0,lastFrame = 0;
-let activeCard = null;
-function resizeCanvas() {
-  if (motionOff() || !ctx) return;
-  const dpr = Math.min(window.devicePixelRatio || 1,1.5);
-  width = innerWidth;height = innerHeight;canvas.width = width*dpr;canvas.height = height*dpr;
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  const count = Math.min(70,Math.max(20,Math.floor(width*height/21000)));
-  particles = Array.from({length:count},() => ({x:Math.random()*width,y:Math.random()*height,vx:(Math.random()-.5)*.23,vy:(Math.random()-.5)*.23}));
-}
-window.addEventListener('resize',resizeCanvas,{passive:true});
-window.addEventListener('pointermove',event => {
-  if (motionOff() || !finePointer.matches) return;
-  pointer.x = event.clientX;pointer.y = event.clientY;
-  const card = event.target.closest('.catalog-card');
-  if (activeCard && activeCard !== card) activeCard.style.removeProperty('transform');
-  activeCard = card;
-  if (card) {
-    const rect = card.getBoundingClientRect();const x = event.clientX-rect.left,y = event.clientY-rect.top;
-    card.style.setProperty('--mx',`${x}px`);card.style.setProperty('--my',`${y}px`);
-    card.style.transform = `perspective(850px) rotateX(${-(y/rect.height-.5)*5}deg) rotateY(${(x/rect.width-.5)*5}deg) translateY(-3px)`;
-  }
-},{passive:true});
-document.addEventListener('pointerleave',() => {pointer.x = pointer.y = -1000;if (activeCard) activeCard.style.removeProperty('transform');activeCard = null;});
-function frame(now) {
-  if (motionOff() || document.hidden) {raf=0;return;}
-  raf=requestAnimationFrame(frame);
-  if (now-lastFrame < 32) return;
-  const delta = Math.min((now-lastFrame)/16.67,3);lastFrame=now;
-  if (!ctx) return;
-  ctx.clearRect(0,0,width,height);
-  particles.forEach((particle,index) => {
-    particle.x += particle.vx*delta;particle.y += particle.vy*delta;
-    const dx=particle.x-pointer.x,dy=particle.y-pointer.y,dist=Math.hypot(dx,dy);
-    if (dist<110 && dist>0) {particle.x+=dx/dist*.6*delta;particle.y+=dy/dist*.6*delta;}
-    if (particle.x<-5) particle.x=width+5;if (particle.x>width+5) particle.x=-5;
-    if (particle.y<-5) particle.y=height+5;if (particle.y>height+5) particle.y=-5;
-    ctx.beginPath();ctx.arc(particle.x,particle.y,1.2,0,Math.PI*2);ctx.fillStyle='rgba(61,255,138,.35)';ctx.fill();
-    for(let j=index+1;j<particles.length;j++) {
-      const other=particles[j],distance=Math.hypot(other.x-particle.x,other.y-particle.y);
-      if (distance<120) {ctx.beginPath();ctx.moveTo(particle.x,particle.y);ctx.lineTo(other.x,other.y);ctx.strokeStyle=`rgba(61,255,138,${(1-distance/120)*.14})`;ctx.lineWidth=.6;ctx.stroke();}
-    }
-  });
-  if (finePointer.matches && pointer.x>-500) {pointer.sx+=(pointer.x-pointer.sx)*.08;pointer.sy+=(pointer.y-pointer.sy)*.08;glow.style.transform=`translate(${pointer.sx-230}px,${pointer.sy-230}px)`;glow.style.opacity='1';}
-}
-const timers = new Set();
-function later(fn,delay) {const id=setTimeout(() => {timers.delete(id);if (!motionOff() && !document.hidden) fn();},delay);timers.add(id);}
-const terminalText = '$ npx skills add https://github.com/anthropics/skills --skill frontend-design\n\n› Selecione o agente no instalador.\n› Revise as instruções antes de usar.';
-const words = ['pesquisa','design','código','automação'];
-let wordIndex=0,wordLength=0,deleting=false,terminalPosition=0;
-function typeWord() {
-  const word=words[wordIndex];
-  wordLength += deleting ? -1 : 1;
-  $('#typed-word').textContent=word.slice(0,wordLength);
-  if (!deleting && wordLength===word.length) {deleting=true;later(typeWord,2000);return;}
-  if (deleting && wordLength===0) {deleting=false;wordIndex=(wordIndex+1)%words.length;later(typeWord,280);return;}
-  later(typeWord,deleting?65:130);
-}
-function typeTerminal() {
-  terminalPosition++;
-  $('#terminal-code').textContent=terminalText.slice(0,terminalPosition);
-  if (terminalPosition<terminalText.length) later(typeTerminal,24);
-}
-let counterStart=0,counterRaf=0;
-function countFrame(now) {
-  if (!counterStart) counterStart=now;
-  const progress=Math.min((now-counterStart)/1300,1),ease=1-Math.pow(1-progress,3);
-  $$('[data-counter]').forEach(el => {el.textContent=Math.round(Number(el.dataset.counter)*ease);});
-  if (progress<1 && !motionOff() && !document.hidden) counterRaf=requestAnimationFrame(countFrame);
-}
-function stopMotion() {
-  cancelAnimationFrame(raf);raf=0;cancelAnimationFrame(counterRaf);
-  timers.forEach(clearTimeout);timers.clear();
-  if (ctx) ctx.clearRect(0,0,canvas.width,canvas.height);
-  if (activeCard) activeCard.style.removeProperty('transform');activeCard=null;
-  $('#typed-word').textContent='pesquisa';$('#terminal-code').textContent=terminalText;
-  $$('[data-counter]').forEach(el => {el.textContent=el.dataset.counter;});
-}
-function startMotion() {
-  stopMotion();
-  canvas.hidden=motionOff();
-  if (motionOff() || document.hidden) {observeReveals();return;}
-  resizeCanvas();lastFrame=0;raf=requestAnimationFrame(frame);
-  wordIndex=0;wordLength=0;deleting=false;terminalPosition=0;
-  $('#typed-word').textContent='';$('#terminal-code').textContent='';
-  later(typeWord,300);later(typeTerminal,550);
-  counterStart=0;counterRaf=requestAnimationFrame(countFrame);
-}
-$('#motion-toggle').addEventListener('click',() => {
-  paused=!paused;document.documentElement.classList.toggle('motion-paused',paused);
-  $('#motion-toggle').setAttribute('aria-pressed',String(paused));
-  $('#motion-toggle').setAttribute('aria-label',paused?'Retomar animações':'Pausar animações');
-  $('#motion-toggle').innerHTML=`${icon(paused?'play':'pause')}<span>${paused?'Retomar animações':'Pausar animações'}</span>`;
-  startMotion();
-});
-reducedMotion.addEventListener('change',() => {$('#motion-toggle').hidden=reducedMotion.matches;startMotion();});
-document.addEventListener('visibilitychange',() => document.hidden?stopMotion():startMotion());
-$('#motion-toggle').hidden=reducedMotion.matches;
-startMotion();
-</script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore 62 skills e 5 servidores MCP para agentes de IA. Encontre instruções por categoria, entenda o que cada ferramenta faz e copie o comando de instalação."
+    />
+    <meta name="theme-color" content="#030504" />
+    <title>Dictionary Skills | O próximo passo do seu agente</title>
+    <link rel="icon" href="imgs/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      id="iconify-library"
+      src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"
+      defer
+    ></script>
+    <script src="scripts/guard.js"></script>
+    <link rel="stylesheet" href="style/style.css" />
+    <noscript
+      ><style>
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <a href="#biblioteca" class="skip-link">Pular para a biblioteca</a>
+    <!-- Atmosfera decorativa -->
+    <div class="ambient" aria-hidden="true">
+      <div class="grid-bg"></div>
+      <div class="blob one"></div>
+      <div class="blob two"></div>
+      <canvas id="particles"></canvas>
+      <div class="cursor-glow" id="cursor-glow"></div>
+    </div>
+    <!-- Cabeçalho fixo e navegação -->
+    <header class="site-header" id="header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#inicio" aria-label="Dictionary Skills, início"
+          ><span class="brand-mark" aria-hidden="true"
+            ><img
+              src="imgs/logo-dictionary-skills.png"
+              alt=""
+              width="20"
+              height="20" /></span
+          >Dictionary Skills</a
+        >
+        <nav class="nav" aria-label="Navegação principal">
+          <a href="#inicio" data-section="inicio" aria-current="location"
+            >Início</a
+          ><a href="#conceitos" data-section="conceitos">Conceitos</a
+          ><a href="#biblioteca" data-section="biblioteca">Biblioteca</a
+          ><a href="#como-usar" data-section="como-usar">Como usar</a
+          ><a href="#requisitos" data-section="requisitos">Requisitos</a
+          ><a class="nav-cta" href="#biblioteca"
+            >Explorar
+            <iconify-icon
+              icon="lucide:arrow-up-right"
+              aria-hidden="true"
+            ></iconify-icon
+          ></a>
+        </nav>
+      </div>
+    </header>
+    <!-- Conteúdo principal -->
+    <main>
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <div class="wrap">
+          <div class="hero-topline">
+            <span>UM DICIONÁRIO PARA SEU PRÓXIMO PROJETO</span
+            ><span
+              ><iconify-icon
+                icon="lucide:terminal"
+                aria-hidden="true"
+              ></iconify-icon>
+              MENOS PROCURA. MAIS CONTEXTO.</span
+            >
+          </div>
+          <div class="hero-grid">
+            <div>
+              <div class="badge">
+                <span class="live-dot" aria-hidden="true"></span>62 skills no
+                catálogo
+              </div>
+              <h1 id="hero-title">
+                Dictionary <span class="gradient-word">Skills</span>
+              </h1>
+              <p class="hero-description">
+                A skill certa para o que você quer criar.<br />Explore
+                instruções e conexões que ampliam o que seu agente de IA pode
+                fazer.
+              </p>
+              <div class="type-line" aria-hidden="true">
+                <span class="prompt">&gt;</span>para
+                <span id="typed-word">pesquisa</span><span class="caret"></span>
+              </div>
+              <span class="sr-only"
+                >Skills para pesquisa, design, código e automação.</span
+              >
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#biblioteca"
+                  >Explorar a biblioteca
+                  <iconify-icon
+                    icon="lucide:arrow-up-right"
+                    aria-hidden="true"
+                  ></iconify-icon></a
+                ><a class="btn btn-secondary" href="#como-usar"
+                  >Como funciona
+                  <iconify-icon
+                    icon="lucide:arrow-right"
+                    aria-hidden="true"
+                  ></iconify-icon
+                ></a>
+              </div>
+              <div class="hero-stats">
+                <div class="stat">
+                  <strong data-counter="62">62</strong
+                  ><small>skills no catálogo</small>
+                </div>
+                <div class="stat">
+                  <strong data-counter="8">8</strong><small>categorias</small>
+                </div>
+                <div class="stat">
+                  <strong data-counter="1">1</strong
+                  ><small>comando para instalar</small>
+                </div>
+              </div>
+            </div>
+            <div class="hero-preview">
+              <div class="terminal">
+                <div class="terminal-bar">
+                  <div class="terminal-dots" aria-hidden="true">
+                    <i></i><i></i><i></i>
+                  </div>
+                  <span>~/seu-proximo-projeto</span
+                  ><iconify-icon
+                    icon="lucide:terminal"
+                    aria-hidden="true"
+                  ></iconify-icon>
+                </div>
+                <div class="terminal-body">
+                  <p class="terminal-comment">
+                    # uma nova habilidade começa aqui
+                  </p>
+                  <div
+                    class="terminal-code"
+                    id="terminal-code"
+                    aria-hidden="true"
+                  ></div>
+                  <p class="sr-only">
+                    Exemplo ilustrativo de instalação: npx skills add
+                    https://github.com/anthropics/skills --skill
+                    frontend-design. A página não executa comandos.
+                  </p>
+                  <div class="terminal-ready">
+                    <iconify-icon
+                      icon="lucide:circle-check"
+                      aria-hidden="true"
+                    ></iconify-icon
+                    >Mais contexto para o seu agente.
+                  </div>
+                </div>
+                <div class="terminal-beam"></div>
+              </div>
+              <div class="preview-caption">
+                <span>01 / ENCONTRE. COPIE. INSTALE.</span
+                ><span>EXEMPLO ILUSTRATIVO</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-bottom">
+            <a href="#conceitos"
+              ><iconify-icon
+                icon="lucide:arrow-down"
+                aria-hidden="true"
+              ></iconify-icon
+              >Primeiro, entenda a diferença</a
+            ><button
+              class="motion-toggle"
+              id="motion-toggle"
+              type="button"
+              aria-pressed="false"
+              aria-label="Pausar animações"
+            >
+              <iconify-icon
+                icon="lucide:pause"
+                aria-hidden="true"
+              ></iconify-icon
+              ><span>Pausar animações</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <!-- Seção: Conceitos -->
+      <section class="section" id="conceitos" aria-labelledby="concept-title">
+        <div class="wrap">
+          <div class="section-top reveal">
+            <div>
+              <div class="eyebrow">01 / O essencial</div>
+              <h2 id="concept-title">Skills ensinam.<br />MCPs conectam.</h2>
+            </div>
+            <p>
+              Dois jeitos de dar mais contexto ao seu agente. Cada um resolve
+              uma parte do trabalho.
+            </p>
+          </div>
+          <div class="concept-grid">
+            <article class="concept-card reveal">
+              <div class="concept-heading">
+                <div class="concept-symbol">
+                  <iconify-icon
+                    icon="lucide:book-open"
+                    aria-hidden="true"
+                  ></iconify-icon>
+                </div>
+                <span class="concept-kind">INSTRUÇÕES / COMO FAZER</span>
+              </div>
+              <h3>Skills</h3>
+              <p>
+                Pacotes de instruções, boas práticas e scripts que ensinam a IA
+                a realizar uma tarefa. Uma skill, por si só, não conecta o
+                agente a um novo serviço.
+              </p>
+              <ul>
+                <li>
+                  <iconify-icon
+                    icon="lucide:check"
+                    aria-hidden="true"
+                  ></iconify-icon
+                  >Orientam o processo e os critérios de qualidade.
+                </li>
+                <li>
+                  <iconify-icon
+                    icon="lucide:check"
+                    aria-hidden="true"
+                  ></iconify-icon
+                  >Podem funcionar em diferentes agentes compatíveis.
+                </li>
+                <li>
+                  <iconify-icon
+                    icon="lucide:check"
+                    aria-hidden="true"
+                  ></iconify-icon
+                  >Dependem das ferramentas disponíveis no seu ambiente.
+                </li>
+              </ul>
+              <div class="concept-example">
+                Ex.: desenhar uma interface, revisar código ou planejar uma
+                tarefa.
+              </div>
+            </article>
+            <article class="concept-card reveal">
+              <div class="concept-heading">
+                <div class="concept-symbol">
+                  <iconify-icon
+                    icon="lucide:plug"
+                    aria-hidden="true"
+                  ></iconify-icon>
+                </div>
+                <span class="concept-kind">FERRAMENTAS / COM O QUE FAZER</span>
+              </div>
+              <h3>MCPs</h3>
+              <p>
+                O Model Context Protocol é um protocolo aberto para conectar a
+                IA a ferramentas e dados externos. Um servidor MCP expõe as
+                ferramentas que o agente pode usar.
+              </p>
+              <ul>
+                <li>
+                  <iconify-icon
+                    icon="lucide:check"
+                    aria-hidden="true"
+                  ></iconify-icon
+                  >Conectam serviços, arquivos e outras fontes de dados.
+                </li>
+                <li>
+                  <iconify-icon
+                    icon="lucide:check"
+                    aria-hidden="true"
+                  ></iconify-icon
+                  >São reutilizáveis em clientes compatíveis.
+                </li>
+                <li>
+                  <iconify-icon
+                    icon="lucide:check"
+                    aria-hidden="true"
+                  ></iconify-icon
+                  >Podem exigir login e permissões de acesso.
+                </li>
+              </ul>
+              <div class="concept-example">
+                Ex.: consultar o GitHub, ler um arquivo do Figma ou controlar o
+                navegador.
+              </div>
+            </article>
+          </div>
+          <div class="analogy reveal">
+            <iconify-icon
+              icon="lucide:cooking-pot"
+              aria-hidden="true"
+            ></iconify-icon>
+            <p>
+              Pense assim: <strong>a skill é a receita.</strong> O MCP é a
+              cozinha com fogão, geladeira e ingredientes.
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- Seção: Biblioteca -->
+      <section
+        class="section library"
+        id="biblioteca"
+        aria-labelledby="library-title"
+      >
+        <div class="wrap">
+          <div class="section-top reveal">
+            <div>
+              <div class="eyebrow">02 / O catálogo</div>
+              <h2 id="library-title">Qual é a próxima tarefa?</h2>
+            </div>
+            <p>
+              Comece pela intenção. Abra os detalhes e leve o comando para o seu
+              terminal.
+            </p>
+          </div>
+          <div class="tab-list" role="tablist" aria-label="Tipo de recurso">
+            <button
+              class="tab"
+              id="tab-skills"
+              role="tab"
+              type="button"
+              aria-controls="panel-skills"
+              aria-selected="true"
+            >
+              <iconify-icon
+                icon="lucide:layers"
+                aria-hidden="true"
+              ></iconify-icon
+              >Skills
+              <span class="tab-count" id="skills-count">62</span></button
+            ><button
+              class="tab"
+              id="tab-mcps"
+              role="tab"
+              type="button"
+              aria-controls="panel-mcps"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <iconify-icon icon="lucide:plug" aria-hidden="true"></iconify-icon
+              >MCPs <span class="tab-count" id="mcps-count">5</span>
+            </button>
+          </div>
+          <div id="panel-skills" role="tabpanel" aria-labelledby="tab-skills">
+            <p class="catalog-notice" id="catalog-notice"></p>
+            <div class="toolbar">
+              <div
+                class="category-chips"
+                id="category-chips"
+                role="group"
+                aria-label="Filtrar por categoria"
+              ></div>
+              <label class="search-box"
+                ><iconify-icon
+                  icon="lucide:search"
+                  aria-hidden="true"
+                ></iconify-icon
+                ><span class="sr-only"
+                  >Buscar skills por nome, descrição ou tag</span
+                ><input
+                  id="search"
+                  type="search"
+                  placeholder="Busque uma skill, uma tarefa ou uma tag..."
+                  autocomplete="off"
+                  spellcheck="false"
+                /><kbd aria-hidden="true">/</kbd></label
+              >
+              <div class="select-wrap">
+                <select
+                  id="category-select"
+                  aria-label="Selecionar categoria"
+                ></select
+                ><iconify-icon
+                  icon="lucide:chevron-down"
+                  aria-hidden="true"
+                ></iconify-icon>
+              </div>
+            </div>
+            <div class="results-meta">
+              <span
+                id="results-count"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+              ></span
+              ><span class="green"
+                ><iconify-icon
+                  icon="lucide:terminal"
+                  aria-hidden="true"
+                ></iconify-icon
+                >Do catálogo para o terminal</span
+              >
+            </div>
+            <div
+              class="harness-strip"
+              aria-label="Exemplos de agentes; a compatibilidade varia por skill"
+            >
+              <div class="harness-track" id="harness-track"></div>
+            </div>
+            <div id="skills-grid"></div>
+          </div>
+          <div
+            id="panel-mcps"
+            role="tabpanel"
+            aria-labelledby="tab-mcps"
+            hidden
+          >
+            <div class="mcp-intro">
+              <iconify-icon
+                icon="lucide:info"
+                aria-hidden="true"
+              ></iconify-icon>
+              <p>
+                <strong>Conecte ferramentas ao seu agente.</strong> Os comandos
+                abaixo são para o Claude Code instalado. Outros clientes têm
+                configurações próprias. Autenticação e permissões variam por
+                servidor.
+              </p>
+            </div>
+            <div class="results-meta">
+              <span id="mcp-results" role="status" aria-live="polite"
+                >5 servidores MCP</span
+              ><span>Confira a documentação antes de instalar.</span>
+            </div>
+            <div class="card-grid" id="mcps-grid"></div>
+          </div>
+          <noscript
+            ><p>
+              Ative o JavaScript para buscar e explorar o catálogo. Os conceitos
+              e os requisitos continuam disponíveis nesta página.
+            </p></noscript
+          >
+        </div>
+      </section>
+      <!-- Seção: Como usar -->
+      <section class="section" id="como-usar" aria-labelledby="how-title">
+        <div class="wrap">
+          <div class="section-top reveal">
+            <div>
+              <div class="eyebrow">03 / Do catálogo à prática</div>
+              <h2 id="how-title">Uma intenção.<br />Três passos.</h2>
+            </div>
+            <p>
+              Você escolhe o que instalar. A página apenas apresenta e copia os
+              comandos.
+            </p>
+          </div>
+          <div class="steps">
+            <article class="step reveal">
+              <div class="step-num" aria-hidden="true">01</div>
+              <iconify-icon
+                class="step-icon"
+                icon="lucide:compass"
+                aria-hidden="true"
+              ></iconify-icon>
+              <h3>Escolha a intenção</h3>
+              <p>
+                Filtre pela categoria ou busque a tarefa que você quer realizar
+                com o seu agente.
+              </p>
+            </article>
+            <article class="step reveal">
+              <div class="step-num" aria-hidden="true">02</div>
+              <iconify-icon
+                class="step-icon"
+                icon="lucide:scan-text"
+                aria-hidden="true"
+              ></iconify-icon>
+              <h3>Leia os detalhes</h3>
+              <p>
+                Confira o objetivo, os requisitos e o repositório. Revise as
+                instruções antes de confiar uma tarefa à skill.
+              </p>
+            </article>
+            <article class="step reveal">
+              <div class="step-num" aria-hidden="true">03</div>
+              <iconify-icon
+                class="step-icon"
+                icon="lucide:terminal"
+                aria-hidden="true"
+              ></iconify-icon>
+              <h3>Copie e instale</h3>
+              <p>
+                Execute <code>npx skills add</code> com o endereço indicado,
+                escolha seu agente no instalador e siga os passos da skill.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- Seção: Requisitos -->
+      <section
+        class="section"
+        id="requisitos"
+        aria-labelledby="requirements-title"
+      >
+        <div class="wrap">
+          <div class="section-top reveal">
+            <div>
+              <div class="eyebrow">04 / Prepare o ambiente</div>
+              <h2 id="requirements-title">
+                O que você precisa<br />ter instalado.
+              </h2>
+            </div>
+            <p>
+              Estes são os requisitos para instalar as skills. Servidores MCP
+              podem pedir configurações adicionais.
+            </p>
+          </div>
+          <div class="requirements-grid">
+            <article class="requirement featured reveal">
+              <div class="requirement-top">
+                <iconify-icon
+                  icon="lucide:hexagon"
+                  aria-hidden="true"
+                ></iconify-icon
+                ><span>OBRIGATÓRIO</span>
+              </div>
+              <h3>Node.js</h3>
+              <p>
+                Traz o npm e o npx, usados na instalação. Baixe a versão LTS em
+                <a
+                  href="https://nodejs.org/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >nodejs.org <span class="sr-only">(abre em nova aba)</span></a
+                >.
+              </p>
+            </article>
+            <article class="requirement reveal">
+              <div class="requirement-top">
+                <iconify-icon
+                  icon="lucide:terminal"
+                  aria-hidden="true"
+                ></iconify-icon
+                ><span>OBRIGATÓRIO</span>
+              </div>
+              <h3>Terminal</h3>
+              <p>
+                Use o Terminal no macOS e no Linux ou o PowerShell no Windows
+                para executar os comandos.
+              </p>
+            </article>
+            <article class="requirement reveal">
+              <div class="requirement-top">
+                <iconify-icon
+                  icon="lucide:wifi"
+                  aria-hidden="true"
+                ></iconify-icon
+                ><span>OBRIGATÓRIO</span>
+              </div>
+              <h3>Internet</h3>
+              <p>
+                As skills são buscadas no GitHub. Você precisa de conexão para
+                baixar o instalador e os arquivos.
+              </p>
+            </article>
+            <article class="requirement optional reveal">
+              <div class="requirement-top">
+                <iconify-icon
+                  icon="lucide:braces"
+                  aria-hidden="true"
+                ></iconify-icon
+                ><span>OPCIONAL / CONFORME A SKILL</span>
+              </div>
+              <h3>Python 3</h3>
+              <p>
+                Útil para projetos Django e scripts locais. O Python Executor
+                deste catálogo usa um serviço remoto; confira seus requisitos
+                nos detalhes.
+              </p>
+            </article>
+            <article class="requirement optional reveal">
+              <div class="requirement-top">
+                <iconify-icon
+                  icon="lucide:globe"
+                  aria-hidden="true"
+                ></iconify-icon
+                ><span>OPCIONAL / NAVEGAÇÃO</span>
+              </div>
+              <h3>Agent Browser</h3>
+              <p>
+                Para a skill de navegação, execute
+                <code>npm install -g agent-browser</code> e depois
+                <code>agent-browser install</code>.
+              </p>
+            </article>
+          </div>
+          <div class="check-terminal reveal">
+            <div class="check-header">
+              <iconify-icon
+                icon="lucide:terminal"
+                aria-hidden="true"
+              ></iconify-icon
+              >Verificar a instalação
+            </div>
+            <div class="check-body">
+              <div class="check-commands">
+                <code>node -v</code><code>npm -v</code><code>npx -v</code>
+              </div>
+              <p>
+                O comando não foi reconhecido? Reabra o terminal após a
+                instalação do Node.js e tente novamente.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Rodapé -->
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="#inicio"
+          ><span class="brand-mark" aria-hidden="true"
+            ><img
+              src="imgs/logo-dictionary-skills.png"
+              alt=""
+              width="20"
+              height="20" /></span
+          >Dictionary Skills</a
+        >
+        <div class="footer-right">
+          <p>
+            © <span id="year">2026</span> · Instale qualquer skill com
+            <code>npx skills add</code>
+          </p>
+          <a class="back-top" href="#inicio" aria-label="Voltar ao início"
+            ><iconify-icon
+              icon="lucide:arrow-up"
+              aria-hidden="true"
+            ></iconify-icon
+          ></a>
+        </div>
+      </div>
+    </footer>
+    <!-- Dialog de detalhes (modal) -->
+    <dialog
+      class="detail-dialog"
+      id="detail-dialog"
+      aria-labelledby="detail-title"
+      aria-describedby="detail-tagline"
+    >
+      <div class="modal-top">
+        <span id="detail-pill" class="category-pill"></span
+        ><button
+          type="button"
+          class="modal-close"
+          id="modal-close"
+          aria-label="Fechar detalhes"
+          autofocus
+        >
+          <iconify-icon icon="lucide:x" aria-hidden="true"></iconify-icon>
+        </button>
+      </div>
+      <div class="modal-content" id="modal-content"></div>
+      <div
+        class="sr-only"
+        id="copy-announcer"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></div>
+    </dialog>
+    <div
+      class="sr-only"
+      id="announcer"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+    <!-- Scripts -->
+    <script src="scripts/data.js"></script>
+    <script src="scripts/app.js"></script>
+  </body>
 </html>

@@ -1,4 +1,4 @@
-# Dicionary Skills
+# Dictionary Skills
 
 Biblioteca em português de skills e servidores MCP para agentes de IA.
 
