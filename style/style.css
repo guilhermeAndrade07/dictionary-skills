@@ -1450,9 +1450,16 @@ kbd,
   background: var(--panel);
   color: var(--text);
   box-shadow: 0 25px 100px #000b;
-  display: flex;
   flex-direction: column;
   overflow: hidden;
+}
+/* O display só vale com o modal aberto. Fechado, ele precisa ficar oculto:
+   senão o botão com autofocus recebe foco no carregamento e rola a página. */
+.detail-dialog:not([open]) {
+  display: none;
+}
+.detail-dialog[open] {
+  display: flex;
 }
 .detail-dialog::backdrop {
   background: #000a;
