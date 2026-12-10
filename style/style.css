@@ -633,13 +633,21 @@ kbd,
 }
 .terminal-dots {
   display: flex;
-  gap: 6px;
+  gap: 8px;
 }
+/* Semáforo do macOS: fechar, minimizar e tela cheia. */
 .terminal-dots i {
-  height: 7px;
-  width: 7px;
-  border: 1px solid #7f9a8a60;
+  height: 12px;
+  width: 12px;
   border-radius: 50%;
+  background: #ff5f57;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.25);
+}
+.terminal-dots i:nth-child(2) {
+  background: #febc2e;
+}
+.terminal-dots i:nth-child(3) {
+  background: #28c840;
 }
 .terminal-bar iconify-icon {
   font-size: 15px;
