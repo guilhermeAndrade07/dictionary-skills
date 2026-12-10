@@ -102,18 +102,11 @@ Django usa `repo: null` e `install: []`. As entradas históricas mantêm os coma
 
 ## Conferência das fontes
 
-Conferência realizada em 14 de novembro de 2026. Foram mantidas as 62 entradas solicitadas: 55 definições atuais, seis registros históricos e uma origem de skill a confirmar (Django). A página informa essa diferença no catálogo e nos cards relevantes, em vez de prometer que as 62 estão prontas para instalar.
-
-Entradas históricas:
-
-- `obsidian-vault`: retirada do repositório em 5 de agosto de 2026.
-- `resolving-merge-conflicts`: retirada em 24 de setembro de 2026.
-- `hyperframes-animation`, `faceless-explainer` e `embedded-captions`: retiradas como skills independentes em 21 de outubro de 2026.
-- `azure-cost-optimization`: arquivo com esse slug retirado em 2 de abril de 2026.
+Conferência inicial em 14 de novembro de 2026, com 62 entradas. Em 10 de dezembro de 2026, as seis skills que tinham saído dos repositórios de origem foram removidas do catálogo: `obsidian-vault`, `resolving-merge-conflicts`, `hyperframes-animation`, `faceless-explainer`, `embedded-captions` e `azure-cost-optimization`. Ficaram 56 entradas: 55 definições atuais e uma origem de skill a confirmar (Django).
 
 As URLs imutáveis de evidência estão no campo `source` de cada entrada. Os endereços e slugs fornecidos foram preservados, inclusive quando o GitHub redireciona um repositório. A skill Python Executor consultada usa execução remota na inference.sh, e não exige um interpretador local apenas para executar esse fluxo. Outros serviços, como RunComfy e Sleek, exigem autenticação própria.
 
-Os comandos MCP são os cadastros para Claude Code pedidos no catálogo, não um fluxo de autenticação completo. Em especial, confira o guia atual do GitHub MCP para requisitos de token e diferenças entre versões. Não foram instaladas nem executadas as 62 skills ou os cinco servidores.
+Os comandos MCP são os cadastros para Claude Code pedidos no catálogo, não um fluxo de autenticação completo. Em especial, confira o guia atual do GitHub MCP para requisitos de token e diferenças entre versões. Não foram instaladas nem executadas as 56 skills ou os cinco servidores.
 
 ## Privacidade e acessibilidade
 

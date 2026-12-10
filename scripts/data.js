@@ -204,33 +204,6 @@ const skills = [
     "verified": true
   },
   {
-    "id": "obsidian-vault",
-    "cat": "pesquisa",
-    "name": "obsidian-vault",
-    "tagline": "Registro histórico de busca e organização de notas com wikilinks e índices.",
-    "summary": "A versão histórica orienta buscar, criar e organizar notas do Obsidian com wikilinks e notas de índice. A skill foi removida do repositório atual e continha um caminho fixo para o vault pessoal do autor.",
-    "highlights": [
-      "Busca histórica por nome e conteúdo",
-      "Organização histórica por wikilinks e índices",
-      "Caminho de vault pessoal fixado no arquivo antigo"
-    ],
-    "tags": [
-      "Obsidian",
-      "notas",
-      "histórico"
-    ],
-    "install": [
-      {
-        "label": "Comando original / disponibilidade atual não confirmada",
-        "cmd": "npx skills add https://github.com/mattpocock/skills --skill obsidian-vault"
-      }
-    ],
-    "repo": "https://github.com/mattpocock/skills",
-    "source": "https://github.com/mattpocock/skills/blob/f958fa17c1b62c3f7be38fc09512669acf6b64fc/skills/personal/obsidian-vault/SKILL.md",
-    "verified": false,
-    "note": "Fonte histórica confirmada, mas fonte atual da skill não confirmada: removida em 5 de agosto de 2026. O arquivo antigo fixa o caminho do vault pessoal do autor; não é uma configuração universal. Repositório, slug e comando do catálogo preservados, sem garantia de instalação atual."
-  },
-  {
     "id": "extract-design-system",
     "cat": "design",
     "name": "extract-design-system",
@@ -726,33 +699,6 @@ const skills = [
     "verified": true
   },
   {
-    "id": "resolving-merge-conflicts",
-    "cat": "codigo",
-    "name": "resolving-merge-conflicts",
-    "tagline": "Registro histórico de resolução de conflitos preservando a intenção dos dois lados.",
-    "summary": "A versão histórica orienta investigar a origem de conflitos em merges ou rebases e preservar as intenções das mudanças. A skill foi removida da árvore atual, embora permaneça uma página de documentação arquivada.",
-    "highlights": [
-      "Consulta histórica de commits, PRs e issues",
-      "Resolução de trechos sem inventar comportamento",
-      "Execução histórica dos checks antes de concluir o merge"
-    ],
-    "tags": [
-      "Git",
-      "conflitos",
-      "histórico"
-    ],
-    "install": [
-      {
-        "label": "Comando original / disponibilidade atual não confirmada",
-        "cmd": "npx skills add https://github.com/mattpocock/skills --skill resolving-merge-conflicts"
-      }
-    ],
-    "repo": "https://github.com/mattpocock/skills",
-    "source": "https://github.com/mattpocock/skills/blob/153fc1b93de6584562765cdce299324e1ff9e661/skills/engineering/resolving-merge-conflicts/SKILL.md",
-    "verified": false,
-    "note": "Fonte histórica confirmada, mas fonte atual da skill não confirmada: removida em 24 de setembro de 2026. A documentação atual a marca como arquivada e sem substituta dedicada. Slug, repositório e comando do catálogo preservados, sem garantia de instalação atual."
-  },
-  {
     "id": "setup-pre-commit",
     "cat": "codigo",
     "name": "setup-pre-commit",
@@ -1225,87 +1171,6 @@ const skills = [
     "note": "O id editorial hyperframes foi preservado, mas a fonte e o seletor de instalação são hyperframes-cli, conforme a exceção explícita do catálogo. O repositório também contém uma skill distinta chamada hyperframes; não foram confundidas as duas definições."
   },
   {
-    "id": "hyperframes-animation",
-    "cat": "midia",
-    "name": "hyperframes-animation",
-    "tagline": "Registro histórico de regras de movimento, cenas e adaptadores de animação HyperFrames.",
-    "summary": "A versão histórica reúne regras de movimento, blueprints de cenas, transições e orientações para runtimes de animação. O SKILL independente foi retirado da árvore atual, portanto esta entrada descreve a fonte histórica e não confirma sua instalação hoje.",
-    "highlights": [
-      "Regras históricas de movimento e transições",
-      "Blueprints de cenas com múltiplas fases",
-      "Orientação histórica para GSAP e outros runtimes"
-    ],
-    "tags": [
-      "HyperFrames",
-      "animação",
-      "histórico"
-    ],
-    "install": [
-      {
-        "label": "Comando original / disponibilidade atual não confirmada",
-        "cmd": "npx skills add https://github.com/heygen-com/hyperframes --skill hyperframes-animation"
-      }
-    ],
-    "repo": "https://github.com/heygen-com/hyperframes",
-    "source": "https://github.com/heygen-com/hyperframes/blob/207c8a4daf6480d697f203784f1fd422727569e3/skills/hyperframes-animation/SKILL.md",
-    "verified": false,
-    "note": "Fonte histórica confirmada, mas fonte atual da skill independente não confirmada: retirada na mudança de 21 de outubro de 2026. Parte do conhecimento foi incorporada a guias internos do HyperFrames. Slug, repo e comando originais preservados, sem garantia de instalação atual."
-  },
-  {
-    "id": "faceless-explainer",
-    "cat": "midia",
-    "name": "faceless-explainer",
-    "tagline": "Registro histórico de criação de explicativos a partir de textos, notas e briefings.",
-    "summary": "A versão histórica transforma um texto ou tópico em um explicativo sem apresentador, com visuais concebidos para cada cena. A skill independente foi retirada da árvore atual e seu comando preservado não foi validado para a versão presente.",
-    "highlights": [
-      "Planejamento histórico de narrativa didática",
-      "Cenas com tipografia, diagramas e gráficos",
-      "Construção histórica de vídeo quadro a quadro"
-    ],
-    "tags": [
-      "vídeo explicativo",
-      "HyperFrames",
-      "histórico"
-    ],
-    "install": [
-      {
-        "label": "Comando original / disponibilidade atual não confirmada",
-        "cmd": "npx skills add https://github.com/heygen-com/hyperframes --skill faceless-explainer"
-      }
-    ],
-    "repo": "https://github.com/heygen-com/hyperframes",
-    "source": "https://github.com/heygen-com/hyperframes/blob/207c8a4daf6480d697f203784f1fd422727569e3/skills/faceless-explainer/SKILL.md",
-    "verified": false,
-    "note": "Fonte histórica confirmada, mas fonte atual da skill independente não confirmada: retirada na mudança de 21 de outubro de 2026. Slug, repo e comando do catálogo preservados; não foi substituída por outro fluxo."
-  },
-  {
-    "id": "embedded-captions",
-    "cat": "midia",
-    "name": "embedded-captions",
-    "tagline": "Registro histórico de legendas para vídeo de uma pessoa, inclusive atrás do sujeito.",
-    "summary": "A versão histórica orienta adicionar legendas a um vídeo existente de uma pessoa, com opções convencionais ou integradas atrás do sujeito. A skill independente foi retirada da árvore atual, então sua disponibilidade de instalação não está confirmada.",
-    "highlights": [
-      "Transcrição e separação histórica do sujeito",
-      "Opções históricas de legendas convencionais e cinematográficas",
-      "Composição de tipografia atrás da pessoa"
-    ],
-    "tags": [
-      "legendas",
-      "composição",
-      "histórico"
-    ],
-    "install": [
-      {
-        "label": "Comando original / disponibilidade atual não confirmada",
-        "cmd": "npx skills add https://github.com/heygen-com/hyperframes --skill embedded-captions"
-      }
-    ],
-    "repo": "https://github.com/heygen-com/hyperframes",
-    "source": "https://github.com/heygen-com/hyperframes/blob/207c8a4daf6480d697f203784f1fd422727569e3/skills/embedded-captions/SKILL.md",
-    "verified": false,
-    "note": "Fonte histórica confirmada, mas fonte atual da skill independente não confirmada: retirada na mudança de 21 de outubro de 2026. Slug, repo e comando do catálogo preservados; os recursos descritos são os do arquivo histórico."
-  },
-  {
     "id": "ai-image-generation",
     "cat": "midia",
     "name": "ai-image-generation",
@@ -1541,33 +1406,6 @@ const skills = [
     "repo": "https://github.com/microsoft/azure-skills",
     "source": "https://github.com/microsoft/azure-skills/blob/968f7bfaa01672e782dae2c6bab4fb9505ae047a/skills/azure-compute/SKILL.md",
     "verified": true
-  },
-  {
-    "id": "azure-cost-optimization",
-    "cat": "infra",
-    "name": "azure-cost-optimization",
-    "tagline": "Registro histórico de análise de gastos, recursos ociosos e dimensionamento Azure.",
-    "summary": "A versão histórica analisa uso e gastos de assinaturas Azure para identificar oportunidades de economia. O SKILL com esse slug foi retirado da árvore atual e o catálogo não o substitui por outra skill de custos.",
-    "highlights": [
-      "Análise histórica de gastos e uso real",
-      "Identificação histórica de recursos órfãos",
-      "Recomendações históricas de dimensionamento"
-    ],
-    "tags": [
-      "Azure",
-      "custos",
-      "histórico"
-    ],
-    "install": [
-      {
-        "label": "Comando original / disponibilidade atual não confirmada",
-        "cmd": "npx skills add https://github.com/microsoft/azure-skills --skill azure-cost-optimization"
-      }
-    ],
-    "repo": "https://github.com/microsoft/azure-skills",
-    "source": "https://github.com/microsoft/azure-skills/blob/cd39a7cddcf19bc1fb05e835cb826cf426ee228e/skills/azure-cost-optimization/SKILL.md",
-    "verified": false,
-    "note": "Fonte histórica confirmada, mas fonte atual com esse slug não confirmada: arquivo retirado em 2 de abril de 2026. Há outros caminhos de custos no repositório atual, mas nenhum foi usado para substituir o id, o repo ou o comando do catálogo."
   },
   {
     "id": "cloudflare",
