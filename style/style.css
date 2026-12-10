@@ -360,23 +360,88 @@ kbd,
   white-space: nowrap;
   font-size: 19px;
 }
+/* Marca: um livro aberto. À esquerda, linhas de definição; à direita, um prompt
+   de terminal com cursor piscando. O dicionário que vira comando. */
 .brand-mark {
-  width: 35px;
-  height: 35px;
-  border-radius: 10px;
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
   display: grid;
   place-items: center;
-  background: var(--green);
-  color: var(--ink);
-  font: 600 18px var(--mono);
-  box-shadow: 0 0 20px #3dff8a15;
+  background:
+    radial-gradient(circle at 30% 20%, #3dff8a2e, transparent 60%),
+    linear-gradient(150deg, #10261a, #050c08);
+  box-shadow:
+    inset 0 0 0 1px #3dff8a55,
+    inset 0 1px 0 #ffffff14,
+    0 0 22px #3dff8a1f;
+  transition:
+    box-shadow 0.35s,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.brand-mark img {
-  width: 22px;
-  height: 22px;
-  display: block;
-  /* Ajuste otico: o vinco do livro na base da marca deixa o glifo alto no chip */
-  transform: translateY(2px);
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 35%, #ffffff1c 50%, transparent 65%);
+  background-size: 250% 100%;
+  background-position: 120% 0;
+  transition: background-position 0.8s ease;
+}
+.brand-svg {
+  width: 32px;
+  height: 32px;
+  overflow: visible;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bk-page {
+  stroke: var(--green);
+  stroke-width: 1.5;
+  fill: #3dff8a14;
+}
+.bk-spine {
+  stroke: var(--green-soft);
+  stroke-width: 1.1;
+  opacity: 0.7;
+}
+.bk-lines {
+  stroke: var(--green-soft);
+  stroke-width: 1.2;
+  opacity: 0.55;
+}
+.bk-prompt {
+  stroke: var(--green);
+  stroke-width: 1.6;
+}
+.bk-caret {
+  stroke: var(--green);
+  stroke-width: 1.8;
+  animation: blink 1.1s steps(1) infinite;
+}
+.brand:hover .brand-mark {
+  transform: rotate(-6deg) scale(1.05);
+  box-shadow:
+    inset 0 0 0 1px #3dff8a99,
+    inset 0 1px 0 #ffffff1f,
+    0 0 28px #3dff8a40;
+}
+.brand:hover .brand-mark::after {
+  background-position: -20% 0;
+}
+.brand-word {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28em;
+}
+.brand-word b {
+  font-weight: 600;
+  background: linear-gradient(90deg, var(--green), var(--green-soft));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 .nav {
   display: flex;
@@ -1344,10 +1409,13 @@ kbd,
   font-size: 15px;
 }
 .footer .brand-mark {
-  width: 28px;
-  height: 28px;
-  font-size: 14px;
-  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+}
+.footer .brand-svg {
+  width: 25px;
+  height: 25px;
 }
 .footer p {
   font-size: 12px;
