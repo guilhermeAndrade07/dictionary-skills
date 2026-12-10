@@ -9,7 +9,9 @@
     />
     <meta name="theme-color" content="#030504" />
     <title>Dictionary Skills | O próximo passo do seu agente</title>
-    <link rel="icon" href="imgs/favicon.ico" sizes="any" />
+    <link rel="icon" href="imgs/logo-dictionary-skills.svg?v=2" type="image/svg+xml" />
+    <link rel="icon" href="imgs/favicon.ico?v=2" sizes="32x32" />
+    <link rel="apple-touch-icon" href="imgs/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -36,23 +38,32 @@
     <a href="#biblioteca" class="skip-link">Pular para a biblioteca</a>
     <!-- Atmosfera decorativa -->
     <div class="ambient" aria-hidden="true">
+      <div class="aurora">
+        <span class="ribbon r1"></span><span class="ribbon r2"></span
+        ><span class="ribbon r3"></span>
+      </div>
       <div class="grid-bg"></div>
-      <div class="blob one"></div>
-      <div class="blob two"></div>
+      <div class="grid-spot"></div>
+      <div class="horizon"></div>
       <canvas id="particles"></canvas>
       <div class="cursor-glow" id="cursor-glow"></div>
+      <div class="grain"></div>
+      <div class="vignette"></div>
     </div>
     <!-- Cabeçalho fixo e navegação -->
     <header class="site-header" id="header">
       <div class="wrap header-inner">
         <a class="brand" href="#inicio" aria-label="Dictionary Skills, início"
           ><span class="brand-mark" aria-hidden="true"
-            ><img
-              src="imgs/logo-dictionary-skills.png"
-              alt=""
-              width="20"
-              height="20" /></span
-          >Dictionary Skills</a
+            ><svg class="brand-svg" viewBox="0 0 32 32" fill="none"
+              ><path class="bk-page" d="M16 9.5C13 7.6 8.6 7.4 5 8.6v14.2c3.6-1.2 8-.9 11 1.2"
+              /><path class="bk-page" d="M16 9.5c3-1.9 7.4-2.1 11-.9v14.2c-3.6-1.2-8-.9-11 1.2"
+              /><path class="bk-spine" d="M16 9.5V24"
+              /><path class="bk-lines" d="M8 12.4h5M8 15.2h4M8 18h5"
+              /><path class="bk-prompt" d="m19 13.2 2.4 2.1L19 17.4"
+              /><path class="bk-caret" d="M22.6 18.6h2.6" /></svg
+            ></span
+          ><span class="brand-word">Dictionary<b>Skills</b></span></a
         >
         <nav class="nav" aria-label="Navegação principal">
           <a href="#inicio" data-section="inicio" aria-current="location"
@@ -77,12 +88,6 @@
         <div class="wrap">
           <div class="hero-topline">
             <span>UM DICIONÁRIO PARA SEU PRÓXIMO PROJETO</span
-            ><span
-              ><iconify-icon
-                icon="lucide:terminal"
-                aria-hidden="true"
-              ></iconify-icon>
-              MENOS PROCURA. MAIS CONTEXTO.</span
             >
           </div>
           <div class="hero-grid">
@@ -631,12 +636,15 @@
       <div class="wrap footer-inner">
         <a class="brand" href="#inicio"
           ><span class="brand-mark" aria-hidden="true"
-            ><img
-              src="imgs/logo-dictionary-skills.png"
-              alt=""
-              width="20"
-              height="20" /></span
-          >Dictionary Skills</a
+            ><svg class="brand-svg" viewBox="0 0 32 32" fill="none"
+              ><path class="bk-page" d="M16 9.5C13 7.6 8.6 7.4 5 8.6v14.2c3.6-1.2 8-.9 11 1.2"
+              /><path class="bk-page" d="M16 9.5c3-1.9 7.4-2.1 11-.9v14.2c-3.6-1.2-8-.9-11 1.2"
+              /><path class="bk-spine" d="M16 9.5V24"
+              /><path class="bk-lines" d="M8 12.4h5M8 15.2h4M8 18h5"
+              /><path class="bk-prompt" d="m19 13.2 2.4 2.1L19 17.4"
+              /><path class="bk-caret" d="M22.6 18.6h2.6" /></svg
+            ></span
+          ><span class="brand-word">Dictionary<b>Skills</b></span></a
         >
         <div class="footer-right">
           <p>

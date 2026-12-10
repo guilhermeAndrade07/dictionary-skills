@@ -226,6 +226,7 @@ if ('IntersectionObserver' in window) {
     sectionObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
+        $('.ambient').dataset.scene = entry.target.id;
         $$('.nav [data-section]').forEach(link => {
           if (link.dataset.section === entry.target.id) link.setAttribute('aria-current','location');
           else link.removeAttribute('aria-current');
@@ -245,20 +246,32 @@ const canvas = $('#particles');
 const ctx = canvas.getContext('2d');
 const glow = $('#cursor-glow');
 const pointer = {x:-1000,y:-1000,sx:-1000,sy:-1000};
-let particles = [], width = 0,height = 0,raf = 0,lastFrame = 0;
+const ambient = $('.ambient');
+let particles = [], pulses = [], width = 0,height = 0,raf = 0,lastFrame = 0,lastPulse = 0;
 let activeCard = null;
+// Constelação: pontos em três profundidades e alguns nomes do próprio catálogo,
+// que acendem quando o cursor passa perto. Sinais correm pelas ligações.
+const labels = [...skills.map(skill => skill.name),...mcps.map(mcp => mcp.name)];
+const pick = list => list[Math.floor(Math.random()*list.length)];
 function resizeCanvas() {
   if (motionOff() || !ctx) return;
   const dpr = Math.min(window.devicePixelRatio || 1,1.5);
   width = innerWidth;height = innerHeight;canvas.width = width*dpr;canvas.height = height*dpr;
   ctx.setTransform(dpr,0,0,dpr,0,0);
   const count = Math.min(70,Math.max(20,Math.floor(width*height/21000)));
-  particles = Array.from({length:count},() => ({x:Math.random()*width,y:Math.random()*height,vx:(Math.random()-.5)*.23,vy:(Math.random()-.5)*.23}));
+  const words = width < 700 ? 5 : Math.min(16,Math.floor(width/95));
+  particles = Array.from({length:count+words},(_,index) => {
+    const z = .35+Math.random()*.65;
+    return {x:Math.random()*width,y:Math.random()*height,z,vx:(Math.random()-.5)*.23*z,vy:(Math.random()-.5)*.23*z,
+      label:index < words ? pick(labels) : null,lit:0,rx:0,ry:0};
+  });
+  pulses = [];
 }
 window.addEventListener('resize',resizeCanvas,{passive:true});
 window.addEventListener('pointermove',event => {
   if (motionOff() || !finePointer.matches) return;
   pointer.x = event.clientX;pointer.y = event.clientY;
+  ambient.classList.add('has-pointer');
   const card = event.target.closest('.catalog-card');
   if (activeCard && activeCard !== card) activeCard.style.removeProperty('transform');
   activeCard = card;
@@ -268,7 +281,8 @@ window.addEventListener('pointermove',event => {
     card.style.transform = `perspective(850px) rotateX(${-(y/rect.height-.5)*5}deg) rotateY(${(x/rect.width-.5)*5}deg) translateY(-3px)`;
   }
 },{passive:true});
-document.addEventListener('pointerleave',() => {pointer.x = pointer.y = -1000;if (activeCard) activeCard.style.removeProperty('transform');activeCard = null;});
+document.addEventListener('pointerleave',() => {pointer.x = pointer.y = -1000;ambient.classList.remove('has-pointer');if (activeCard) activeCard.style.removeProperty('transform');activeCard = null;});
+const wrap = (value,size,pad) => ((value+pad)%(size+pad*2)+size+pad*2)%(size+pad*2)-pad;
 function frame(now) {
   if (motionOff() || document.hidden) {raf=0;return;}
   raf=requestAnimationFrame(frame);
@@ -276,19 +290,62 @@ function frame(now) {
   const delta = Math.min((now-lastFrame)/16.67,3);lastFrame=now;
   if (!ctx) return;
   ctx.clearRect(0,0,width,height);
-  particles.forEach((particle,index) => {
-    particle.x += particle.vx*delta;particle.y += particle.vy*delta;
-    const dx=particle.x-pointer.x,dy=particle.y-pointer.y,dist=Math.hypot(dx,dy);
-    if (dist<110 && dist>0) {particle.x+=dx/dist*.6*delta;particle.y+=dy/dist*.6*delta;}
-    if (particle.x<-5) particle.x=width+5;if (particle.x>width+5) particle.x=-5;
-    if (particle.y<-5) particle.y=height+5;if (particle.y>height+5) particle.y=-5;
-    ctx.beginPath();ctx.arc(particle.x,particle.y,1.2,0,Math.PI*2);ctx.fillStyle='rgba(61,255,138,.35)';ctx.fill();
-    for(let j=index+1;j<particles.length;j++) {
-      const other=particles[j],distance=Math.hypot(other.x-particle.x,other.y-particle.y);
-      if (distance<120) {ctx.beginPath();ctx.moveTo(particle.x,particle.y);ctx.lineTo(other.x,other.y);ctx.strokeStyle=`rgba(61,255,138,${(1-distance/120)*.14})`;ctx.lineWidth=.6;ctx.stroke();}
+  const scroll = window.scrollY;
+  ctx.font = '500 11px "JetBrains Mono", monospace';
+  // Movimento e paralaxe: camadas mais próximas (z alto) andam mais com a rolagem.
+  particles.forEach(p => {
+    p.x += p.vx*delta;p.y += p.vy*delta;
+    const pad = p.label ? 90 : 6;
+    p.rx = wrap(p.x,width,pad);p.ry = wrap(p.y-scroll*p.z*.18,height,pad);
+    const dx=p.rx-pointer.x,dy=p.ry-pointer.y,dist=Math.hypot(dx,dy);
+    if (!p.label && dist<110 && dist>0) {p.x+=dx/dist*.6*delta;p.y+=dy/dist*.6*delta;}
+    p.lit += ((dist<170 ? 1-dist/170 : 0)-p.lit)*.12*delta;
+  });
+  // Ligações entre vizinhos; a mais próxima do cursor também se liga a ele.
+  const links = [];
+  for (let i=0;i<particles.length;i++) {
+    const a = particles[i];
+    for (let j=i+1;j<particles.length;j++) {
+      const b=particles[j],distance=Math.hypot(b.rx-a.rx,b.ry-a.ry),range=(a.label||b.label)?150:120;
+      if (distance<range) {
+        const glow = Math.max(a.lit,b.lit);
+        ctx.beginPath();ctx.moveTo(a.rx,a.ry);ctx.lineTo(b.rx,b.ry);
+        ctx.strokeStyle=`rgba(61,255,138,${(1-distance/range)*(.1+glow*.35)*Math.min(a.z,b.z)})`;ctx.lineWidth=.6;ctx.stroke();
+        links.push([a,b]);
+      }
+    }
+    if (a.lit>.25) {
+      ctx.beginPath();ctx.moveTo(a.rx,a.ry);ctx.lineTo(pointer.x,pointer.y);
+      ctx.strokeStyle=`rgba(141,255,187,${(a.lit-.25)*.35})`;ctx.lineWidth=.5;ctx.stroke();
+    }
+  }
+  // Sinais: pulsos de luz que percorrem uma ligação de ponta a ponta.
+  if (now-lastPulse > 650 && links.length && pulses.length < 6) {
+    const [a,b] = pick(links);pulses.push({a,b,t:0});lastPulse=now;
+  }
+  pulses = pulses.filter(pulse => {
+    pulse.t += .022*delta;
+    if (pulse.t>=1) return false;
+    const x=pulse.a.rx+(pulse.b.rx-pulse.a.rx)*pulse.t,y=pulse.a.ry+(pulse.b.ry-pulse.a.ry)*pulse.t,fade=Math.sin(pulse.t*Math.PI);
+    ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fillStyle=`rgba(61,255,138,${.12*fade})`;ctx.fill();
+    ctx.beginPath();ctx.arc(x,y,1.6,0,Math.PI*2);ctx.fillStyle=`rgba(200,255,220,${.9*fade})`;ctx.fill();
+    return true;
+  });
+  // Pontos e palavras.
+  particles.forEach(p => {
+    const alpha = (.18+p.z*.3)+p.lit*.5;
+    ctx.beginPath();ctx.arc(p.rx,p.ry,(p.label?1.8:.6+p.z*.9)+p.lit*1.2,0,Math.PI*2);
+    ctx.fillStyle=`rgba(61,255,138,${Math.min(alpha,1)})`;ctx.fill();
+    if (p.label) {
+      ctx.fillStyle=`rgba(141,255,187,${.05+p.z*.07+p.lit*.7})`;
+      ctx.fillText(`${p.lit>.35?'› ':''}${p.label}`,p.rx+8,p.ry+4);
     }
   });
-  if (finePointer.matches && pointer.x>-500) {pointer.sx+=(pointer.x-pointer.sx)*.08;pointer.sy+=(pointer.y-pointer.sy)*.08;glow.style.transform=`translate(${pointer.sx-230}px,${pointer.sy-230}px)`;glow.style.opacity='1';}
+  if (finePointer.matches && pointer.x>-500) {
+    pointer.sx+=(pointer.x-pointer.sx)*.08;pointer.sy+=(pointer.y-pointer.sy)*.08;
+    glow.style.transform=`translate(${pointer.sx-230}px,${pointer.sy-230}px)`;glow.style.opacity='1';
+    ambient.style.setProperty('--gx',`${pointer.sx}px`);ambient.style.setProperty('--gy',`${pointer.sy}px`);
+  }
 }
 const timers = new Set();
 function later(fn,delay) {const id=setTimeout(() => {timers.delete(id);if (!motionOff() && !document.hidden) fn();},delay);timers.add(id);}
