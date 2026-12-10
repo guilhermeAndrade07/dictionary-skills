@@ -76,7 +76,10 @@ function setTab(id,focus=false) {
 renderCategories();
 const historicalCount = skills.filter(skill => !skill.verified && skill.repo).length;
 const pendingCount = skills.filter(skill => !skill.repo).length;
-$('#catalog-notice').textContent = `${skills.filter(skill => skill.verified).length} definições atuais, ${historicalCount} registros históricos e ${pendingCount} origem a confirmar. Confira a disponibilidade e os requisitos nos detalhes.`;
+const noticeParts = [`${skills.filter(skill => skill.verified).length} definições atuais`];
+if (historicalCount) noticeParts.push(`${historicalCount} ${historicalCount === 1 ? 'registro histórico' : 'registros históricos'}`);
+if (pendingCount) noticeParts.push(`${pendingCount} ${pendingCount === 1 ? 'origem' : 'origens'} a confirmar`);
+$('#catalog-notice').textContent = `${noticeParts.length > 1 ? `${noticeParts.slice(0,-1).join(', ')} e ${noticeParts.at(-1)}` : noticeParts[0]}. Confira a disponibilidade e os requisitos nos detalhes.`;
 renderSkills();
 $('#skills-count').textContent = skills.length;
 $('#mcps-count').textContent = mcps.length;
