@@ -468,6 +468,37 @@ const skills = [
     "verified": true
   },
   {
+    "id": "impeccable",
+    "cat": "design",
+    "name": "impeccable",
+    "tagline": "Projete, critique e lapide interfaces com um olhar de diretor de arte.",
+    "summary": "Orienta o agente a criar, redesenhar, auditar e animar frontends, de landing pages e dashboards a telas nativas e sistemas de design. Escolhe um modo pela superfície (persuadir, operar, ler ou experimentar) e traz comandos como audit, critique, polish e animate, conferindo o resultado renderizado.",
+    "highlights": [
+      "Comandos para auditar, criticar, lapidar e animar",
+      "Modos de trabalho conforme o tipo de tela",
+      "Confere o resultado renderizado antes de entregar"
+    ],
+    "tags": [
+      "frontend",
+      "design de interface",
+      "auditoria visual"
+    ],
+    "install": [
+      {
+        "label": "Adicionar a skill",
+        "cmd": "npx skills add https://github.com/pbakaus/impeccable --skill impeccable"
+      },
+      {
+        "label": "Instalar a CLI",
+        "cmd": "npx impeccable install"
+      }
+    ],
+    "repo": "https://github.com/pbakaus/impeccable",
+    "source": "https://github.com/pbakaus/impeccable/blob/f62fb69834780a3794a15656a1121ed51e915c05/plugin/skills/impeccable/SKILL.md",
+    "verified": true,
+    "note": "A skill usa scripts e referências que vêm na própria pasta; o instalador oficial também configura um hook de checagem de design."
+  },
+  {
     "id": "django",
     "cat": "codigo",
     "name": "django",
@@ -857,6 +888,58 @@ const skills = [
     "verified": true
   },
   {
+    "id": "systematic-debugging",
+    "cat": "codigo",
+    "name": "systematic-debugging",
+    "tagline": "Encontre a causa raiz de um bug antes de propor qualquer correção.",
+    "summary": "Impõe um processo de depuração em fases: investigar a causa raiz, comparar com padrões que funcionam, testar hipóteses e só então corrigir. Vale para testes quebrando, bugs em produção, falhas de build e problemas de desempenho.",
+    "highlights": [
+      "Nenhuma correção sem investigar a causa raiz",
+      "Hipóteses testadas uma de cada vez",
+      "Serve para bugs, testes, builds e desempenho"
+    ],
+    "tags": [
+      "debugging",
+      "causa raiz",
+      "testes"
+    ],
+    "install": [
+      {
+        "label": "Adicionar a skill",
+        "cmd": "npx skills add https://github.com/obra/superpowers --skill systematic-debugging"
+      }
+    ],
+    "repo": "https://github.com/obra/superpowers",
+    "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md",
+    "verified": true
+  },
+  {
+    "id": "mcp-builder",
+    "cat": "codigo",
+    "name": "mcp-builder",
+    "tagline": "Crie servidores MCP de qualidade em Python ou TypeScript.",
+    "summary": "Guia a construção de servidores MCP que conectam modelos a APIs e serviços externos, com FastMCP em Python ou o SDK oficial em TypeScript. Cobre pesquisa e planejamento, nomes e descrições de ferramentas, implementação, testes e avaliações.",
+    "highlights": [
+      "Fluxo em quatro fases, do plano às avaliações",
+      "Boas práticas de nomes e descrições de ferramentas",
+      "Python (FastMCP) ou TypeScript (MCP SDK)"
+    ],
+    "tags": [
+      "mcp",
+      "integrações",
+      "api"
+    ],
+    "install": [
+      {
+        "label": "Adicionar a skill",
+        "cmd": "npx skills add https://github.com/anthropics/skills --skill mcp-builder"
+      }
+    ],
+    "repo": "https://github.com/anthropics/skills",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/mcp-builder/SKILL.md",
+    "verified": true
+  },
+  {
     "id": "caveman",
     "cat": "automacao",
     "name": "caveman",
@@ -1141,6 +1224,59 @@ const skills = [
     ],
     "repo": "https://github.com/obra/superpowers",
     "source": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development/SKILL.md",
+    "verified": true
+  },
+  {
+    "id": "wayfinder",
+    "cat": "planejamento",
+    "name": "wayfinder",
+    "tagline": "Transforme uma ideia grande demais para uma sessão em um mapa de decisões no issue tracker.",
+    "summary": "Planeja trabalhos que não cabem em uma única sessão do agente. Cria um mapa no issue tracker do repositório, com tickets de decisão resolvidos um de cada vez até o caminho até o destino ficar claro. É planejamento: a execução fica para depois.",
+    "highlights": [
+      "Mapa único com as decisões já tomadas",
+      "Tickets de decisão resolvidos um por vez",
+      "Feito para esforços de várias sessões"
+    ],
+    "tags": [
+      "planejamento",
+      "issues",
+      "decisões"
+    ],
+    "install": [
+      {
+        "label": "Adicionar a skill",
+        "cmd": "npx skills add https://github.com/mattpocock/skills --skill wayfinder"
+      }
+    ],
+    "repo": "https://github.com/mattpocock/skills",
+    "source": "https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/wayfinder/SKILL.md",
+    "verified": true,
+    "note": "Depende do issue tracker configurado pela skill setup-matt-pocock-skills."
+  },
+  {
+    "id": "setup-matt-pocock-skills",
+    "cat": "planejamento",
+    "name": "setup-matt-pocock-skills",
+    "tagline": "Prepare o repositório para as skills de engenharia do Matt Pocock.",
+    "summary": "Configura uma vez por repositório o que as outras skills do pacote esperam: onde ficam as issues (GitHub ou Markdown local), os rótulos de triagem e a pasta de glossário e ADRs. Explora o repositório, apresenta o que encontrou, confirma com você e só então escreve.",
+    "highlights": [
+      "Define o issue tracker do repositório",
+      "Padroniza os rótulos de triagem",
+      "Organiza glossário e ADRs"
+    ],
+    "tags": [
+      "configuração",
+      "issues",
+      "documentação"
+    ],
+    "install": [
+      {
+        "label": "Adicionar a skill",
+        "cmd": "npx skills add https://github.com/mattpocock/skills --skill setup-matt-pocock-skills"
+      }
+    ],
+    "repo": "https://github.com/mattpocock/skills",
+    "source": "https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/setup-matt-pocock-skills/SKILL.md",
     "verified": true
   },
   {
