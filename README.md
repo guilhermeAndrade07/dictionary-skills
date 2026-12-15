@@ -1,86 +1,107 @@
 # Dictionary Skills
 
-Biblioteca em português de skills e servidores MCP para agentes de IA.
+![Dictionary Skills](imgs/og-image.png)
 
-A aplicação inteira está em `index.html`: HTML, CSS, JavaScript e os arrays `categories`, `skills`, `mcps` e `harnesses`. Não há framework, etapa de build, backend ou dependências npm. `vercel.json` contém apenas a configuração de hospedagem; este README explica como trabalhar no projeto.
+Uma biblioteca em português de **skills** e **servidores MCP** para agentes de IA, como Claude Code, Cursor e Codex. Cada item do catálogo explica o que a ferramenta faz, quando usar e traz o comando de instalação pronto para copiar.
 
-## Abrir no notebook
+Acesse: **https://dictionaryskills.vercel.app**
 
-Você pode abrir `index.html` diretamente no navegador. Fontes e ícones precisam de internet. Para testar a cópia de comandos e o comportamento mais próximo da hospedagem HTTPS, prefira um servidor local.
+## Antes de começar
 
-Com Python instalado, na pasta do projeto:
+Para instalar as skills do catálogo, você precisa de duas coisas no seu computador:
+
+1. **Node.js 22.20 ou mais recente.** Os comandos usam o `npx`, que já vem com o Node. Baixe a versão LTS em https://nodejs.org e confira a instalação no terminal:
+
+   ```sh
+   node --version
+   npx --version
+   ```
+
+2. **Um agente de IA compatível com skills**, como Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI ou OpenCode. A ferramenta de instalação (`skills`, da Vercel) reconhece dezenas de agentes.
+
+Os servidores MCP do catálogo usam comandos do Claude Code (`claude mcp add ...`). Para usá-los, instale o Claude Code seguindo o guia oficial: https://code.claude.com/docs/pt/setup
+
+### Instalando sua primeira skill
+
+1. Escolha uma skill no site e copie o comando dela. Por exemplo:
+
+   ```sh
+   npx skills add https://github.com/anthropics/skills --skill frontend-design
+   ```
+
+2. Abra o terminal **na pasta do seu projeto** e cole o comando. Na primeira vez, o `npx` pergunta se pode baixar o pacote `skills`: responda `y`.
+3. O instalador pergunta para quais agentes você quer instalar. Selecione o seu e confirme.
+4. Pronto. Abra o agente nesse projeto e peça a tarefa normalmente: ele usa a skill sozinho quando ela for útil.
+
+Dicas:
+
+- Adicione `-g` ao comando para instalar a skill para o seu usuário, valendo em todos os projetos.
+- `npx skills list` mostra as skills instaladas, `npx skills update` atualiza e `npx skills remove` remove.
+
+### Instalando um servidor MCP
+
+Copie o comando do MCP no site e rode no terminal. Exemplo:
+
+```sh
+claude mcp add context7 -- npx -y @upstash/context7-mcp
+```
+
+Alguns servidores, como GitHub e Figma, pedem login ou token na primeira vez que são usados. Siga as instruções de cada serviço.
+
+## O que são skills
+
+Uma **skill** é um pacote de instruções que ensina um agente de IA a fazer um tipo de tarefa do jeito certo: revisar código, criar um design, escrever uma apresentação, depurar um erro. No mínimo, é uma pasta com um arquivo `SKILL.md`, que traz um nome, uma descrição de quando usar e o passo a passo. Algumas skills trazem também scripts, modelos e exemplos.
+
+Como funciona:
+
+- O agente lê só o nome e a descrição de cada skill instalada. Quando o seu pedido combina com uma delas, ele carrega as instruções completas. Assim, ter várias skills não pesa no contexto.
+- Skills não são programas que rodam sozinhos. Elas orientam o agente, que continua usando as ferramentas e as permissões que você já deu a ele.
+- O formato é aberto ([agentskills.io](https://agentskills.io)), então a mesma skill funciona em vários agentes.
+
+**E um servidor MCP?** O MCP (Model Context Protocol) conecta o agente a serviços externos, como GitHub, Figma ou um navegador. Uma skill ensina o agente a fazer algo; um MCP dá a ele acesso a algo. Os dois se complementam.
+
+### Sobre o catálogo
+
+- O catálogo tem 61 skills em 8 categorias (Pesquisa, Design, Código, Automação, Planejamento, Mídia & IA, Marketing e Infra & Segurança) e 5 servidores MCP.
+- Cada skill aponta para o repositório de origem e para a definição consultada. A marcação de verificada significa que a definição foi encontrada na fonte durante a conferência. Não é uma auditoria de segurança.
+- Skills são instruções que o seu agente vai seguir. Antes de instalar, leia o `SKILL.md` no repositório de origem, principalmente se a skill roda scripts ou acessa serviços externos.
+
+## Participe
+
+O Dictionary Skills é um projeto aberto à colaboração. Se você quer sugerir uma skill, corrigir uma descrição, traduzir ou ajudar no código, mande um e-mail para **[gui.andrade.corp@gmail.com](mailto:gui.andrade.corp@gmail.com)**.
+
+## Para desenvolvedores
+
+O site é estático: HTML, CSS e JavaScript puros, sem framework, build ou dependências npm.
+
+```text
+index.html          marcação da página, metadados (SEO e Open Graph) e carregamento dos scripts
+style/style.css     todo o CSS
+scripts/data.js     dados do catálogo: arrays categories, skills, mcps e harnesses
+scripts/app.js      lógica da interface (busca, filtros, abas, modal, cópia, fundo animado)
+scripts/guard.js    desativa o cache persistente do Iconify antes de ele inicializar
+imgs/               logo, favicon, apple-touch-icon e og-image.png
+vercel.json         hospedagem estática e cabeçalhos de segurança
+```
+
+### Rodar localmente
+
+Na pasta do projeto, com Python instalado:
 
 ```sh
 python -m http.server 8000
 ```
 
-No macOS ou Linux, o executável pode se chamar `python3`. Acesse `http://localhost:8000`. Encerre o servidor com `Ctrl+C`.
+Acesse `http://localhost:8000` e encerre com `Ctrl+C`. No macOS ou Linux, o comando pode ser `python3`. Também dá para abrir o `index.html` direto no navegador, mas a cópia de comandos funciona melhor com o servidor local.
 
-## Pegar o código do GitHub
+### Cadastrar uma skill
 
-Este repositório foi criado como privado. Você precisa estar autenticado na conta com acesso a ele.
-
-### Com GitHub CLI
-
-Instale o Git e o GitHub CLI no notebook. Depois execute:
-
-```sh
-gh auth login
-gh repo clone guilhermeAndrade07/dicionary-skills
-cd dicionary-skills
-```
-
-O `gh auth login` deve ser concluído no seu próprio navegador. Não coloque senhas nem tokens nos arquivos do projeto.
-
-### Com Git
-
-Se você já tem autenticação HTTPS ou SSH configurada:
-
-```sh
-git clone https://github.com/guilhermeAndrade07/dicionary-skills.git
-cd dicionary-skills
-```
-
-Outra opção é abrir o repositório no GitHub, estando logado, e usar `Code > Download ZIP`. O ZIP permite editar os arquivos, mas não mantém o histórico Git nem recebe atualizações com `git pull`.
-
-Para buscar atualizações em uma cópia clonada:
-
-```sh
-git pull --ff-only
-```
-
-Se houver alterações locais, faça commit ou preserve-as antes de atualizar. Para enviar suas próprias mudanças:
-
-```sh
-git add index.html
-git commit -m "Atualiza o catálogo"
-git push origin main
-```
-
-## Publicar na Vercel
-
-1. Na Vercel, selecione `Add New > Project` e conecte sua conta GitHub.
-2. Autorize o acesso ao repositório privado `dicionary-skills` e importe-o.
-3. Use a branch `main` e a pasta raiz como `Root Directory`.
-4. Confirme `Framework Preset: Other`, `Build Command` vazio e `Output Directory: .`.
-5. Não são necessárias variáveis de ambiente. Publique em `Deploy`.
-
-O `vercel.json` já define hospedagem estática sem instalação e sem build. Também inclui CSP, proteção contra enquadramento e restrições de câmera, microfone e localização. Não há rewrites de SPA, pois os links de detalhes usam fragmentos como `#skill=frontend-design` e não exigem rotas no servidor.
-
-Depois do primeiro deploy, confira a URL gerada e teste a cópia de comandos por HTTPS. Novos pushes em `main` podem gerar deploys conforme a integração configurada na sua conta.
-
-Importante: repositório privado não significa site privado. Confira a proteção de acesso dos deployments na Vercel antes de compartilhar o endereço. Nenhum deploy Vercel foi realizado durante a criação do repositório.
-
-Referência de configuração estática: https://vercel.com/docs/builds/configure-a-build
-
-## Editar o catálogo
-
-Procure os arrays no script principal de `index.html`. Cada skill tem:
+Adicione um objeto ao array `skills` em `scripts/data.js`:
 
 ```js
 {
   id: 'frontend-design',
-  cat: 'design',
+  cat: 'design',                // um id do array categories
   name: 'frontend-design',
   tagline: 'Explicação breve em português.',
   summary: 'Resumo do objetivo e dos limites.',
@@ -91,27 +112,17 @@ Procure os arrays no script principal de `index.html`. Cada skill tem:
     cmd: 'npx skills add https://github.com/anthropics/skills --skill frontend-design'
   }],
   repo: 'https://github.com/anthropics/skills',
-  source: 'URL da definição consultada em uma revisão fixa',
+  source: 'URL do SKILL.md em um commit fixo',
   verified: true
 }
 ```
 
-`verified` significa apenas que a definição foi encontrada na árvore atual durante a conferência. Não representa auditoria de segurança nem instalação testada. O campo opcional `note` informa requisitos ou divergências; `installs` só deve ser adicionado se houver um número comprovado no skills.sh, junto de sua fonte e data. Nenhuma contagem de instalação foi inventada para esta versão.
+- `verified: true` só quando o `SKILL.md` foi conferido na origem.
+- `note` (opcional) informa requisitos ou divergências.
+- `installs` (opcional) só com número comprovado no skills.sh, junto da fonte e da data.
 
-Django usa `repo: null` e `install: []`. As entradas históricas mantêm os comandos solicitados, mas estão marcadas como indisponibilidade atual não confirmada. Os contadores da biblioteca e os filtros são derivados dos arrays. Os números e o selo do hero são conteúdo editorial: ajuste-os se alterar o tamanho ou a estrutura do catálogo.
+Contadores e filtros são calculados a partir dos arrays. Ao mudar o tamanho do catálogo, atualize também o texto fixo: os números e o selo do hero e as tags `description` e `og:description` em `index.html`, além da arte `imgs/og-image.png`, que traz a contagem escrita.
 
-## Conferência das fontes
+### Privacidade e acessibilidade
 
-Conferência inicial em 14 de novembro de 2026, com 62 entradas. Em 10 de dezembro de 2026, as seis skills que tinham saído dos repositórios de origem foram removidas do catálogo: `obsidian-vault`, `resolving-merge-conflicts`, `hyperframes-animation`, `faceless-explainer`, `embedded-captions` e `azure-cost-optimization`. Ficaram 56 entradas: 55 definições atuais e uma origem de skill a confirmar (Django). Em 14 de dezembro de 2026, entraram cinco skills em alta, conferidas no SKILL.md de origem: `impeccable`, `systematic-debugging`, `wayfinder`, `setup-matt-pocock-skills` e `mcp-builder`. O catálogo passou a ter 61 entradas: 60 definições atuais e uma origem a confirmar.
-
-As URLs imutáveis de evidência estão no campo `source` de cada entrada. Os endereços e slugs fornecidos foram preservados, inclusive quando o GitHub redireciona um repositório. A skill Python Executor consultada usa execução remota na inference.sh, e não exige um interpretador local apenas para executar esse fluxo. Outros serviços, como RunComfy e Sleek, exigem autenticação própria.
-
-Os comandos MCP são os cadastros para Claude Code pedidos no catálogo, não um fluxo de autenticação completo. Em especial, confira o guia atual do GitHub MCP para requisitos de token e diferenças entre versões. Não foram instaladas nem executadas as 61 skills ou os cinco servidores.
-
-## Privacidade e acessibilidade
-
-A aplicação não coleta dados pessoais, não usa analytics, não cria cookies e não salva dados em `localStorage` ou `sessionStorage`. O cache persistente do Iconify 2.1.0 é desativado antes que seja inicializado, sem ler ou apagar dados existentes. Os únicos recursos externos da página são Google Fonts e Iconify, incluindo a API de ícones Lucide. Esses serviços recebem as requisições necessárias para entregar fontes e ícones; a página não é totalmente offline.
-
-Há foco visível, abas com navegação por setas, cards operáveis com Enter e Espaço, modal nativo com Escape e retorno de foco, busca com `/`, controle para pausar animações e suporte a `prefers-reduced-motion`. A preferência do usuário por movimento reduzido desliga o canvas e os efeitos decorativos.
-
-A cópia tenta a Clipboard API em contexto seguro e usa um fallback de seleção quando necessário. Se ambas falharem, a interface informa o erro e permite selecionar o comando manualmente.
+O site não coleta dados pessoais, não usa analytics, cookies nem `localStorage`. Os únicos recursos externos são Google Fonts e os ícones do Iconify. Há navegação completa por teclado (busca com `/`, abas com setas, modal com Escape), controle para pausar animações e suporte a `prefers-reduced-motion`.
