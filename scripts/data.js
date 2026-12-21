@@ -993,6 +993,32 @@ const skills = [
     "verified": true
   },
   {
+    "id": "pdf",
+    "cat": "automacao",
+    "name": "pdf",
+    "tagline": "Leia, junte, divida, preencha e crie PDFs.",
+    "summary": "Guia o trabalho com arquivos PDF usando bibliotecas Python e ferramentas de linha de comando: extrair texto e tabelas, juntar e dividir documentos, girar páginas, aplicar marca d'água, preencher formulários e criar PDFs novos.",
+    "highlights": [
+      "Extração de texto e tabelas",
+      "Juntar, dividir e girar páginas",
+      "Preenchimento de formulários PDF"
+    ],
+    "tags": [
+      "pdf",
+      "documentos",
+      "python"
+    ],
+    "install": [
+      {
+        "label": "Adicionar a skill",
+        "cmd": "npx skills add https://github.com/anthropics/skills --skill pdf"
+      }
+    ],
+    "repo": "https://github.com/anthropics/skills",
+    "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pdf/SKILL.md",
+    "verified": true
+  },
+  {
     "id": "grill-me",
     "cat": "planejamento",
     "name": "grill-me",
@@ -1492,6 +1518,32 @@ const skills = [
     "verified": true
   },
   {
+    "id": "ai-seo",
+    "cat": "marketing",
+    "name": "ai-seo",
+    "tagline": "Faça seu conteúdo ser citado e recomendado por buscas com IA.",
+    "summary": "Ajuda a tornar páginas fáceis de encontrar, extrair e citar por ChatGPT, Perplexity, Google AI Overviews, Claude e outros. Começa pelo contexto de marketing do produto e traz referências sobre formatos de conteúdo, acesso de robôs, medição de visitas vindas de IA e correção de informações erradas.",
+    "highlights": [
+      "Foco em citações de buscas com IA (AEO e GEO)",
+      "Referências por motor de busca e tipo de conteúdo",
+      "Medição de tráfego e recomendações vindas de IA"
+    ],
+    "tags": [
+      "seo",
+      "busca com ia",
+      "conteúdo"
+    ],
+    "install": [
+      {
+        "label": "Adicionar a skill",
+        "cmd": "npx skills add https://github.com/coreyhaines31/marketingskills --skill ai-seo"
+      }
+    ],
+    "repo": "https://github.com/coreyhaines31/marketingskills",
+    "source": "https://github.com/coreyhaines31/marketingskills/blob/90606af73c0848bc7d86e011a2e305c83961e0b3/skills/ai-seo/SKILL.md",
+    "verified": true
+  },
+  {
     "id": "azure-diagnostics",
     "cat": "infra",
     "name": "azure-diagnostics",
@@ -1620,6 +1672,33 @@ const skills = [
     "repo": "https://github.com/firebase/agent-skills",
     "source": "https://github.com/firebase/agent-skills/blob/99954a30898bb5ddc8152ee10e124dc3b4106bf7/skills/firebase-security-rules-auditor/SKILL.md",
     "verified": true
+  },
+  {
+    "id": "deploy-to-vercel",
+    "cat": "infra",
+    "name": "deploy-to-vercel",
+    "tagline": "Publique apps e sites na Vercel e receba o link da prévia.",
+    "summary": "Orienta o deploy de qualquer projeto na Vercel, sempre como prévia, salvo quando você pede produção. Antes de agir, confere se há remoto git, projeto vinculado, CLI autenticada e times disponíveis, e escolhe o caminho que leva ao fluxo de deploy por push no git.",
+    "highlights": [
+      "Deploy de prévia por padrão",
+      "Confere git, vínculo e login da CLI antes de publicar",
+      "Leva o projeto ao deploy automático por push"
+    ],
+    "tags": [
+      "deploy",
+      "vercel",
+      "hospedagem"
+    ],
+    "install": [
+      {
+        "label": "Adicionar a skill",
+        "cmd": "npx skills add https://github.com/vercel-labs/agent-skills --skill deploy-to-vercel"
+      }
+    ],
+    "repo": "https://github.com/vercel-labs/agent-skills",
+    "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/deploy-to-vercel/SKILL.md",
+    "verified": true,
+    "note": "Usa a CLI da Vercel; o login na conta fica com você."
   }
 ];
 const mcps = [

@@ -62,7 +62,7 @@ Como funciona:
 
 ### Sobre o catálogo
 
-- O catálogo tem 61 skills em 8 categorias (Pesquisa, Design, Código, Automação, Planejamento, Mídia & IA, Marketing e Infra & Segurança) e 5 servidores MCP.
+- O catálogo tem 64 skills em 8 categorias (Pesquisa, Design, Código, Automação, Planejamento, Mídia & IA, Marketing e Infra & Segurança) e 5 servidores MCP.
 - Cada skill aponta para o repositório de origem e para a definição consultada. A marcação de verificada significa que a definição foi encontrada na fonte durante a conferência. Não é uma auditoria de segurança.
 - Skills são instruções que o seu agente vai seguir. Antes de instalar, leia o `SKILL.md` no repositório de origem, principalmente se a skill roda scripts ou acessa serviços externos.
 
